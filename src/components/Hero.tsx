@@ -1,58 +1,57 @@
 'use client';
 
+import { useState } from 'react';
+import Image from 'next/image';
+import { ArrowRight, CalendarDays, Clock3, MapPin, Flower2 } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { ChevronDown } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+
+const scenes = [
+  { file: 'ritual', en: 'Facial massage', th: 'นวดหน้า' },
+  { file: 'suite', en: 'Hotel treatment room', th: 'ห้องทรีทเมนต์' },
+  { file: 'aromatics', en: 'Spa aromatics', th: 'เครื่องหอมสปา' },
+];
 
 export default function Hero() {
   const t = useTranslations('hero');
-  const tCommon = useTranslations('common');
+  const common = useTranslations('common');
+  const thai = useLocale() === 'th';
+  const [active, setActive] = useState(0);
 
   return (
-    <section className="relative h-screen min-h-[600px] max-h-[800px] md:max-h-[1000px] flex items-center justify-center overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/images/shutterstock_1062047603_resize.jpg')`,
-        }}
-      />
-      <div className="hero-overlay absolute inset-0" />
-
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <p className="font-body text-gold-light text-sm tracking-[0.4em] mb-4 animate-fade-in-up opacity-0 animate-delay-100">
-          {t('subtitle')}
-        </p>
-
-        <h1 className="font-display text-white text-5xl md:text-7xl lg:text-8xl leading-tight mb-6 animate-fade-in-up opacity-0 animate-delay-200">
-          {t('title')}
-        </h1>
-
-        <p className="font-body text-white/80 text-lg md:text-xl font-light max-w-2xl mx-auto mb-4 animate-fade-in-up opacity-0 animate-delay-300">
-          {t('description')}
-        </p>
-
-        <p className="font-body text-gold-light text-sm tracking-wider mb-10 animate-fade-in-up opacity-0 animate-delay-300">
-          OPEN 10AM - 11PM
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up opacity-0 animate-delay-400">
-          <Link
-            href="/book"
-            className="btn-luxury bg-gold hover:bg-gold-dark text-white font-body text-sm px-10 py-4 tracking-widest"
-          >
-            {tCommon('bookYourEscape').toUpperCase()}
-          </Link>
-          <Link
-            href="/treatments"
-            className="border border-white/30 hover:border-gold hover:bg-gold/10 text-white font-body text-sm px-10 py-4 tracking-widest transition-all"
-          >
-            {tCommon('viewTreatments').toUpperCase()}
-          </Link>
-        </div>
+    <section className="spa-hero" aria-labelledby="spa-title">
+      <div className="spa-hero-photo" aria-hidden="true">
+        {scenes.map((scene, i) => (
+          <Image key={scene.file} src={`/images/spa/${scene.file}.webp`} alt="" fill
+            sizes="(min-width: 760px) 80vw, 100vw" priority={i === 0}
+            className={active === i ? 'is-current' : ''} />
+        ))}
       </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ChevronDown className="w-8 h-8 text-white/50" />
+      <div className="spa-hero-scrim" />
+      <div className="spa-hero-inner">
+        <div className="spa-hero-copy">
+          <p className="spa-kicker"><Flower2 size={18} strokeWidth={1.4} aria-hidden="true" />{t('subtitle')}</p>
+          <h1 id="spa-title">{t('title')}</h1>
+          <p className="spa-intro">{t('description')}</p>
+          <div className="spa-actions">
+            <Link href="/book" className="spa-action-primary"><CalendarDays size={18} />{common('bookYourEscape').toUpperCase()}</Link>
+            <Link href="/treatments" className="spa-action-secondary">{common('viewTreatments').toUpperCase()}<ArrowRight size={17} /></Link>
+          </div>
+        </div>
+        <div className="spa-hero-foot">
+          <div className="spa-details">
+            <span><MapPin />3rd Floor, Royal Phuket City Hotel</span>
+            <span><Clock3 />OPEN 10AM - 11PM</span>
+          </div>
+          <div className="spa-scenes" role="group" aria-label={thai ? 'ภาพสปา' : 'Spa photographs'}>
+            {scenes.map((scene,i) => (
+              <button type="button" key={scene.file} onClick={() => setActive(i)} aria-pressed={active === i}
+                aria-label={thai ? scene.th : scene.en} title={thai ? scene.th : scene.en}>
+                <Image src={`/images/spa/${scene.file}.webp`} width={96} height={64} sizes="54px" alt="" />
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

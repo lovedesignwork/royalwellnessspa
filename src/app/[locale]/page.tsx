@@ -2,6 +2,7 @@ import LatestArticles from '@/components/blog/LatestArticles';
 export const dynamic = 'force-dynamic';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import PromotionPopup from '@/components/PromotionPopup';
 import Footer from '@/components/Footer';
 import { Link } from '@/i18n/routing';
 import { categories, getTreatmentsByCategory } from '@/lib/spa-data';
@@ -78,61 +79,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <Header />
-      <main>
+      <main className="spa-home">
         <Hero />
-
-        {/* Welcome Section - Redesigned */}
-        <section className="py-24 bg-white overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="relative">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-4">
-                    <div 
-                      className="aspect-[3/4] bg-cover bg-center rounded-sm shadow-lg"
-                      style={{ backgroundImage: `url('/images/Royal Spa 1.jpg')` }}
-                    />
-                    <div 
-                      className="aspect-square bg-cover bg-center rounded-sm shadow-lg"
-                      style={{ backgroundImage: `url('/images/Royal Spa 2.jpg')` }}
-                    />
-                  </div>
-                  <div className="space-y-4 pt-12">
-                    <div 
-                      className="aspect-square bg-cover bg-center rounded-sm shadow-lg"
-                      style={{ backgroundImage: `url('/images/Royal Spa 3.jpg')` }}
-                    />
-                    <div 
-                      className="aspect-[3/4] bg-cover bg-center rounded-sm shadow-lg"
-                      style={{ backgroundImage: `url('/images/Royal Spa 4.jpg')` }}
-                    />
-                  </div>
-                </div>
-                <div className="absolute -bottom-6 -right-6 bg-gold p-6 rounded-sm shadow-xl hidden lg:block">
-                  <p className="font-display text-white text-4xl font-semibold">13+</p>
-                  <p className="font-body text-white/80 text-sm">{t('yearsExcellence')}</p>
-                </div>
-              </div>
-
-              <div>
-                <p className="font-body text-gold text-sm tracking-[0.3em] mb-4">
-                  {t('subtitle')}
-                </p>
-                <h2 className="font-display text-4xl md:text-5xl text-charcoal mb-6 leading-tight">
-                  {t('title')} <span className="text-gold">{t('titleHighlight')}</span> {t('titleEnd')}
-                </h2>
-                <p className="font-body text-charcoal/70 leading-relaxed mb-8">
-                  {t('description')}
-                </p>
-
-                <div className="grid grid-cols-2 gap-6 mb-8">
+        <div className="spa-amenities">
+<div className="spa-amenities-inner">
                   {[
                     { icon: Clock, title: t('openDaily'), desc: t('hours') },
                     { icon: Award, title: t('certifiedExperts'), desc: t('training') },
                     { icon: Heart, title: t('organicOils'), desc: t('premiumAromatics') },
                     { icon: Leaf, title: t('ecoConscious'), desc: t('sustainable') },
                   ].map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-4">
+                    <div key={idx} className="spa-amenity">
                       <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center flex-shrink-0">
                         <item.icon className="w-5 h-5 text-gold" />
                       </div>
@@ -147,6 +104,28 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     </div>
                   ))}
                 </div>
+        </div>
+
+        {/* Welcome Section - Redesigned */}
+        <section className="haven-welcome py-24 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div className="haven-gallery">
+                <div className="haven-room" />
+                <div className="haven-detail" />
+                <div className="haven-years"><strong>13+</strong><span>{t('yearsExcellence')}</span></div>
+              </div>
+
+              <div>
+                <p className="font-body text-gold text-sm tracking-[0.3em] mb-4">
+                  {t('subtitle')}
+                </p>
+                <h2 className="font-display text-4xl md:text-5xl text-charcoal mb-6 leading-tight">
+                  {t('title')} <span className="text-gold">{t('titleHighlight')}</span> {t('titleEnd')}
+                </h2>
+                <p className="font-body text-charcoal/70 leading-relaxed mb-8">
+                  {t('description')}
+                </p>
 
                 <Link
                   href="/about"
@@ -161,7 +140,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
 
         {/* Travel Recovery - Redesigned */}
-        <section className="py-24 bg-charcoal text-white relative overflow-hidden">
+        <section className="haven-recovery py-24 bg-charcoal text-white relative overflow-hidden">
           <div 
             className="absolute inset-0 opacity-10"
             style={{ 
@@ -204,9 +183,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {travelRecovery.map((treatment, idx) => (
                   <div
                     key={treatment.id}
-                    className={`bg-white/5 backdrop-blur-sm border border-white/10 p-6 card-hover flex items-center gap-6 ${idx === 0 ? 'lg:translate-x-8' : idx === 2 ? 'lg:translate-x-8' : ''}`}
+                    className="recovery-option"
                   >
-                    <div className="w-20 h-20 bg-gold/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="recovery-photo" style={{backgroundImage: `url('/images/Treatment/${['Active Body Revival','Aroma Relaxation Massage','Voyage Revival'][idx]}.jpg')`}}>
                       <span className="font-display text-gold text-2xl">0{idx + 1}</span>
                     </div>
                     <div className="flex-grow">
@@ -274,7 +253,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
 
         {/* Hotel Guest Discount */}
-        <section className="py-20 bg-gradient-to-r from-gold-dark via-gold to-gold-light relative overflow-hidden">
+        <section className="haven-offer py-20 relative overflow-hidden">
           <div className="absolute inset-0 opacity-20">
             <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/3 translate-y-1/3" />
@@ -305,6 +284,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   {tHotel('cta')}
                 </Link>
               </div>
+              <PromotionPopup inline />
             </div>
           </div>
         </section>
@@ -324,11 +304,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {categories.filter(c => c !== "Top-Up / Add-On").map((category, idx) => {
                 const images = [
-                  '/images/Royal Spa 5.jpg',
-                  '/images/Royal Spa 6.jpg',
-                  '/images/Royal Spa 7.jpg',
-                  '/images/Royal Spa 8.jpg',
-                  '/images/Royal Spa 9.jpg',
+                  '/images/spa/aromatics.webp', '/images/Treatment/Voyage Revival.jpg',
+                  '/images/Treatment/Silk Radiance Ritual.jpg', '/images/Treatment/Harmony Retreat.jpg',
+                  '/images/spa/ritual.webp', '/images/Treatment/Thai Herbal Compress Therapy.jpg',
                 ];
                 const treatmentCount = getTreatmentsByCategory(category as typeof categories[number]).length;
                 const categoryNames: Record<string, string> = {
@@ -343,8 +321,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <Link
                     key={category}
                     href={`/treatments?category=${encodeURIComponent(category)}`}
-                    className={`group relative overflow-hidden card-hover ${idx === 0 ? 'col-span-2 lg:col-span-1 row-span-2' : ''}`}
-                    style={{ minHeight: idx === 0 ? '400px' : '200px' }}
+                    className="haven-category group relative overflow-hidden card-hover"
                   >
                     <div 
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"

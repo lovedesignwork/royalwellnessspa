@@ -196,7 +196,7 @@ function TreatmentsContent() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background">
+      <main className="spa-menu min-h-screen bg-background">
         {/* Hero Section */}
         <section className="relative pt-32 pb-16 overflow-hidden">
           <div className="absolute inset-0 bg-charcoal" />

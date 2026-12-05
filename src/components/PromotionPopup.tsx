@@ -8,7 +8,7 @@ import { X } from 'lucide-react';
 
 const STORAGE_KEY = 'rws_promo_seen';
 
-export default function PromotionPopup() {
+export default function PromotionPopup({ inline = false }: { inline?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const t = useTranslations('common');
   const pathname = usePathname();
@@ -21,11 +21,11 @@ export default function PromotionPopup() {
       alreadySeen = false;
     }
 
-    if (alreadySeen || pathname.startsWith('/blog')) return;
+    if (inline || pathname === '/' || alreadySeen || pathname.startsWith('/blog')) return;
 
     const timer = setTimeout(() => setIsOpen(true), 900);
     return () => clearTimeout(timer);
-  }, [pathname]);
+  }, [inline, pathname]);
 
   const close = () => {
     setIsOpen(false);
@@ -49,7 +49,12 @@ export default function PromotionPopup() {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen) return inline ? (
+    <button type="button" className="spa-offer-preview" onClick={() => setIsOpen(true)} aria-haspopup="dialog">
+      <Image src="/images/promotion.jpg" width={154} height={218} alt="" />
+      <span>{t('specialOffer')} ↗</span>
+    </button>
+  ) : null;
 
   return (
     <div

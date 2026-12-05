@@ -297,7 +297,7 @@ function BookingContent() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background">
+      <main className="spa-booking min-h-screen bg-background">
         <section className="pt-32 pb-8 bg-charcoal">
           <div className="max-w-7xl mx-auto px-6 text-center">
             <p className="font-body text-gold text-sm tracking-[0.3em] mb-4">

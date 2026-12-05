@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Link, usePathname } from '@/i18n/routing';
 import Image from 'next/image';
-import { Menu, X, ChevronRight, Phone } from 'lucide-react';
+import { Menu, X, ChevronRight, Phone, CalendarDays } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -13,7 +13,6 @@ export default function Header() {
   const t = useTranslations('nav');
   const tCommon = useTranslations('common');
   const pathname = usePathname();
-  const solid = isScrolled || pathname.startsWith('/blog') || pathname.startsWith('/payment') || isMobileMenuOpen;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,13 +34,7 @@ export default function Header() {
   return (
     <>
       {/* Main Header */}
-      <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-500 ${
-          solid
-            ? 'top-0 bg-white/95 backdrop-blur-md shadow-lg py-3'
-            : 'top-0 bg-transparent py-4'
-        }`}
-      >
+      <header className={`spa-header fixed inset-x-0 top-0 z-50 ${isScrolled ? "is-scrolled" : ""}`}>
         <div className="max-w-7xl mx-auto px-6">
           <nav className="flex items-center justify-between">
             {/* Logo */}
@@ -51,29 +44,21 @@ export default function Header() {
                 alt="Royal Wellness Spa"
                 width={180}
                 height={60}
-                className={`h-12 w-auto transition-all duration-300 ${
-                  solid ? '' : 'brightness-0 invert'
-                }`}
+                className="spa-wordmark"
                 priority
               />
             </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center">
-              <div className={`flex items-center rounded-full px-2 py-1 transition-all duration-300 ${
-                solid ? 'bg-cream/50' : 'bg-white/10 backdrop-blur-sm'
-              }`}>
+              <div className="spa-navigation">
                 {navLinks.map((link) => {
                   const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`relative font-body text-sm px-5 py-2 rounded-full transition-all duration-300 ${
-                        solid
-                          ? `text-charcoal hover:text-gold hover:bg-gold/10 ${isActive ? 'bg-gold/10 text-gold' : ''}`
-                          : `text-white/90 hover:text-white hover:bg-white/10 ${isActive ? 'bg-white/10' : ''}`
-                      }`}
+                      className="spa-nav-link" aria-current={isActive ? "page" : undefined}
                     >
                       {link.label}
                     </Link>
@@ -84,27 +69,19 @@ export default function Header() {
 
             {/* Language Switcher & CTA Button */}
             <div className="hidden lg:flex items-center gap-4">
-              <LanguageSwitcher isScrolled={solid} />
+              <LanguageSwitcher isScrolled={true} />
               <Link
                 href="/book"
-                className={`group relative overflow-hidden font-body text-sm px-6 py-3 rounded-full transition-all duration-300 flex items-center gap-2 ${
-                  solid
-                    ? 'bg-gold text-white hover:bg-gold-dark'
-                    : 'bg-white text-charcoal hover:bg-gold hover:text-white'
-                }`}
+                className="spa-nav-book"
               >
-                <span className="relative z-10">{tCommon('bookNow')}</span>
-                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <CalendarDays size={16} /><span>{tCommon('bookNow')}</span>
               </Link>
             </div>
 
+            <div className="flex items-center gap-3 lg:hidden"><Link className="spa-nav-book" href="/book">{tCommon('bookNow')}</Link>
             {/* Mobile Menu Button */}
             <button
-              className={`lg:hidden p-2 rounded-full transition-colors ${
-                solid
-                  ? 'text-charcoal hover:bg-cream' 
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="lg:hidden spa-menu-button"
               aria-label="Open navigation" aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
@@ -113,7 +90,7 @@ export default function Header() {
               ) : (
                 <Menu className="w-6 h-6" />
               )}
-            </button>
+            </button></div>
           </nav>
         </div>
       </header>

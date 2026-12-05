@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import PromotionPopup from "@/components/PromotionPopup";
 import "../globals.css";
+import "./spa.css";
 
 const crimsonText = Crimson_Text({
   variable: "--font-display",
@@ -67,7 +68,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${crimsonText.variable} ${workSans.variable} ${ibmPlexSansThai.variable} antialiased ${
+        className={`${crimsonText.variable} ${workSans.variable} ${ibmPlexSansThai.variable} spa-site antialiased ${
           locale === "th" ? "font-thai" : ""
         }`}
       >

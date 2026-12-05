@@ -99,7 +99,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background">
+      <main className="spa-treatment min-h-screen bg-background">
         {/* Hero Section */}
         <section className="relative h-[60vh] min-h-[500px]">
           <Image

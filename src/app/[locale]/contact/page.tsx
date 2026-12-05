@@ -102,7 +102,7 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background">
+      <main className="spa-contact min-h-screen bg-background">
         {/* Hero Section */}
         <section className="pt-32 pb-16 bg-charcoal relative overflow-hidden">
           <div className="absolute inset-0 opacity-10">

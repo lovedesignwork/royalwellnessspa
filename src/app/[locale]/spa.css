@@ -1,0 +1,146 @@
+/* Guest-facing surfaces. The admin workspace keeps its original theme. */
+.spa-site {
+  --background: #fcfaf6;
+  --foreground: #302c24;
+  --charcoal: #29271f;
+  --gold: #886630;
+  --gold-light: #ebcc91;
+  --gold-dark: #694b25;
+  --cream: #f1ebdf;
+  --sage: #9eaa90;
+  --ink: #322d23;
+  --sand: #f7f2e8;
+  --amber: #edcf99;
+  --bronze: #805f35;
+  --spa-width: 1280px;
+}
+.spa-site :is(h1,h2,h3,h4,.font-display,.blog-card h3 a) {
+  font-family: var(--font-body),var(--font-thai),sans-serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.spa-site.font-thai :is(h1,h2,h3,h4,.font-display) {font-family:var(--font-thai),sans-serif;letter-spacing:0;line-height:1.35}
+.spa-site :is(h1,h2,h3,h4) :is(span,em) {font-family:inherit}
+.spa-site h2 {text-wrap:balance}
+.spa-site .btn-luxury,.spa-home a[class*="tracking-widest"] {border-radius:999px}
+.spa-site .card-hover {border-radius:18px;box-shadow:0 8px 34px #45341d0a}
+.spa-site .card-hover:hover {transform:translateY(-3px);box-shadow:0 12px 30px #45341d14}
+.spa-header {background:#fffdf8fa;border-bottom:1px solid #e8e1d6;transition:box-shadow .25s}
+.spa-header.is-scrolled {box-shadow:0 3px 18px #33251a12}
+.spa-header nav {height:74px}
+.spa-wordmark {width:124px;height:auto}
+.spa-navigation {display:flex;gap:clamp(15px,2.3vw,38px);align-items:center}
+.spa-nav-link {position:relative;padding:12px 0;color:#49433a;font-weight:500}
+.spa-nav-link[aria-current],.spa-nav-link:hover {color:#7e592b}
+.spa-nav-link[aria-current]::after {content:'';position:absolute;bottom:4px;left:calc(50% - 8px);width:16px;height:2px;background:#b69154;border-radius:2px}
+.spa-nav-book,.spa-menu-button {display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px}
+.spa-nav-book {padding:12px 20px;background:#493c2d;color:#fffaf0;font-weight:500}
+.spa-nav-book:hover {background:#69533b}
+.spa-menu-button {background:#f2ede4;width:42px;height:42px}
+@media(min-width:1024px){.spa-menu-button{display:none}}
+.spa-hero {isolation:isolate;position:relative;overflow:hidden;background:#2a221c;color:#fffaf0;margin-top:74px}
+.spa-hero-photo,.spa-hero-scrim {position:absolute;inset:0;z-index:-1}
+.spa-hero-photo {left:20%}
+.spa-hero-photo img {object-fit:cover;object-position:55% 48%;opacity:0;transition:opacity .6s ease}
+.spa-hero-photo img.is-current {opacity:1}
+.spa-hero-scrim {background:linear-gradient(90deg,#241f18 0%,#2d241df5 19%,#312720bb 39%,#2c221745 62%,transparent 81%),linear-gradient(0deg,#201b16bc,transparent 27%)}
+.spa-hero-inner {width:min(100%,var(--spa-width));padding:0 clamp(24px,4vw,58px);margin:auto;min-height:clamp(530px,72svh,770px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.spa-hero-copy {padding:70px 0 110px;max-width:580px}
+.spa-kicker {display:flex;align-items:center;gap:12px;color:#f0d4a6;font-size:11px;letter-spacing:.21em;font-weight:600}
+.spa-kicker::before {content:'';width:32px;height:1px;background:currentColor}
+.spa-hero h1 {font-size:clamp(60px,6.4vw,98px);font-weight:450;line-height:1.01;letter-spacing:-.06em;max-width:10ch;text-wrap:balance;margin:20px 0 20px}
+.spa-site.font-thai .spa-hero h1 {font-size:clamp(48px,5.7vw,84px);max-width:11em;line-height:1.18}
+.spa-intro {max-width:420px;color:#fff9edf0;font-size:clamp(16px,1.25vw,19px);line-height:1.65;font-weight:400;text-wrap:pretty}
+.spa-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.spa-actions a {min-height:49px;padding:0 21px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:999px;font-weight:600;font-size:11px;letter-spacing:.08em;transition:background .2s,transform .2s}
+.spa-actions a:hover {transform:translateY(-2px)}
+.spa-action-primary {background:var(--amber);color:#352b20}
+.spa-action-primary:hover {background:#ffe3b3}
+.spa-actions .spa-action-secondary {background:#30261d80;color:#fffaf1;border-color:#ffedcd73;backdrop-filter:blur(8px)}
+.spa-action-secondary:hover {background:#514438}
+.spa-hero-foot {position:absolute;inset:auto clamp(24px,4vw,58px) 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:22px}
+.spa-details {display:flex;align-items:center;flex-wrap:wrap;gap:18px;color:#fff6e8;font-size:12px}
+.spa-details span {display:inline-flex;gap:8px;align-items:center}
+.spa-details span+span {border-left:1px solid #ffffff4d;padding-left:18px;font-size:11px;letter-spacing:.06em}
+.spa-details svg {width:15px;height:15px;color:#e9c385}
+.spa-scenes {display:flex;align-items:center;gap:6px}
+.spa-scenes button {width:54px;height:42px;cursor:pointer;padding:3px;border-radius:9px;border:1px solid #fff8;background:#221d17a6;transition:border-color .25s}
+.spa-scenes button[aria-pressed=true] {border:2px solid #f5d29d;padding:2px}
+.spa-scenes img {width:100%;height:100%;object-fit:cover;border-radius:5px}
+.spa-amenities {background:#f3eee4;border-bottom:1px solid #e4dcce}
+.spa-amenities-inner {max-width:var(--spa-width);margin:auto;padding:26px clamp(24px,4vw,58px);display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.spa-amenity {display:flex;align-items:center;gap:13px}
+.spa-amenity+.spa-amenity {border-left:1px solid #d9ceba;padding-left:clamp(12px,2.3vw,40px)}
+.spa-amenity>div:first-child {background:#fbf8f1;border:1px solid #ded3bd}
+.spa-site .spa-amenity h3 {letter-spacing:0;font-weight:600}
+.spa-home>section:not(.spa-hero) {padding-block:clamp(60px,6.6vw,100px)}
+.spa-site :where(main) p[class*="tracking-[0.3em]"] {letter-spacing:.15em;font-weight:600;font-size:11px!important}
+.haven-welcome {background:#fcfaf6}
+.haven-gallery {position:relative;aspect-ratio:1.4}
+.haven-room,.haven-detail {position:absolute;background-size:cover;background-position:center}
+.haven-room {inset:0 14% 7% 0;border-radius:22px 86px 22px 22px;background-image:url('/images/spa/suite.webp')}
+.haven-detail {inset:55% 0 0 53%;border:7px solid #fcfaf6;border-radius:24px;background-image:url('/images/spa/aromatics.webp')}
+.haven-years {position:absolute;left:6%;bottom:0;display:flex;align-items:center;gap:10px;max-width:48%;background:#fffaf0;color:#4c402c;padding:13px 19px;box-shadow:0 6px 24px #33271c1a;border:1px solid #e8dcc5;border-radius:14px}
+.haven-years strong {font-size:32px;font-weight:500;letter-spacing:-.075em}
+.haven-years span {font-size:12px;line-height:1.3;max-width:9ch}
+.haven-recovery {background:#2b322a}
+.spa-home :is(.haven-recovery,.haven-category,section:last-child) .text-gold,.spa-site footer .text-gold {color:#e4c48d}
+.recovery-option {display:flex;align-items:center;gap:18px;padding:15px;border:1px solid #d9deca33;border-radius:18px;background:#ffffff09;min-width:0}
+.recovery-option>div:last-child {min-width:0}
+.recovery-photo {flex:0 0 78px;height:78px;border-radius:12px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:5px}
+.recovery-photo span {background:#29271fcf;color:white!important;border-radius:999px;font:500 12px/1 var(--font-body),sans-serif;padding:5px}
+.haven-offer {background:linear-gradient(100deg,#443928f5,#483723c9),url('/images/spa/reception.webp') center/cover}
+.haven-offer a {border-radius:999px}
+.haven-offer>div:first-child {display:none}
+.spa-offer-preview {width:116px;flex-shrink:0;border-radius:12px;padding:5px;background:#f5ead7;text-align:center;cursor:pointer;align-self:center;color:#443928}
+.spa-offer-preview img {width:100%;height:auto;border-radius:7px}
+.spa-offer-preview span {display:block;padding:5px 0 2px;font-size:12px;font-weight:500}
+.haven-category {aspect-ratio:1.55;background:#524538}
+.spa-site footer {background:#282b24;border-top:3px solid #b59765}
+.spa-site footer a:has(>svg) {border-radius:50%}
+.spa-site .blog-page,.spa-site .latest-articles {background:#f7f3eb}
+.spa-site .blog-archive-header h1 {font-size:clamp(42px,5.5vw,74px)}
+.spa-site .blog-card {background:#fffdf9;border:1px solid #e6dfd3;border-radius:18px;overflow:hidden}
+.spa-site .blog-card-copy {padding:22px}
+.spa-site .blog-card h3 {font-size:24px}
+.spa-site .blog-card h3 a {font-family:inherit}
+.spa-site :is(.blog-section-heading,.blog-archive-header,.spa-menu,.spa-contact) em {font-style:normal}
+.spa-site .blog-read {border:0;border-radius:999px;background:#ece4d4;padding:7px 14px;color:#59472c}
+.spa-site :is(.article-cta,.blog-toc,.blog-featured img) {border-radius:16px}
+.spa-site .blog-toc {background:#f1ebe0;padding:18px}
+.spa-about>section:first-child,.spa-booking>section:first-child,.spa-contact>section:first-child,.spa-menu>section:first-child {background:linear-gradient(90deg,#2b251de6,#33291ed9),url('/images/spa/suite.webp') center 48%/cover}
+.spa-menu>section:first-child {background-image:linear-gradient(90deg,#282319db,#33291ed1),url('/images/spa/massage.webp')}
+.spa-menu>section:first-child>div.absolute,.spa-contact>section:first-child>div.absolute {display:none}
+.spa-site :is(.spa-booking,.spa-contact,.spa-about,.spa-menu)>section:first-child .text-gold {color:#ebc991}
+.spa-booking>section.sticky {top:74px;background:#fffdf8f7;border-color:#e5ddce}
+.spa-menu>section.sticky {top:74px}
+.spa-site :is(.spa-booking,.spa-menu,.spa-contact) :is(.shadow-md,.shadow-lg) {box-shadow:0 7px 26px #4336200c,0 0 0 1px #4f402b13}
+.spa-site :is(.spa-booking,.spa-contact) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:10px}
+.spa-about .aspect-\[4\/5\] {border-radius:26px}
+.spa-site main.flex:has(+footer)>div.max-w-md {background:#fffdf9;border:1px solid #e5dccc;border-radius:22px;padding:40px 28px;margin:90px 18px 28px}
+@media(max-width:850px){
+  .spa-amenities-inner{grid-template-columns:repeat(2,1fr);padding-block:20px;gap:17px}
+  .spa-amenity+.spa-amenity{padding-left:0;border:0}
+  .spa-hero-photo{left:5%}
+}
+@media(max-width:640px){
+  .spa-header nav{height:64px}.spa-header>div{padding-inline:18px}.spa-wordmark{width:105px}.spa-nav-book{padding:10px 16px}
+  .spa-hero{margin-top:64px}.spa-hero-photo{left:0}.spa-hero-photo img{object-position:62% center}
+  .spa-hero-scrim{background:linear-gradient(0deg,#201b16 0%,#2b221de8 25%,#271f196b 65%,#21191405),linear-gradient(90deg,#251e1755,transparent)}
+  .spa-hero-inner{min-height:clamp(550px,81svh,680px);padding:0 22px;justify-content:flex-end}
+  .spa-hero-copy{padding:125px 0 115px}.spa-hero h1{font-size:clamp(49px,13vw,73px);margin:15px 0;max-width:10ch}
+  .spa-hero .spa-intro{font-size:15px;max-width:36ch}.spa-actions{gap:8px;margin-top:22px}.spa-actions a{padding:0 14px;min-height:46px;font-size:10px;gap:6px}
+  .spa-hero-foot{inset:auto 22px 21px;align-items:center;gap:6px}.spa-details{display:grid;gap:6px;font-size:10px}.spa-details span+span{border:0;padding:0;font-size:9px}.spa-details svg{width:13px}
+  .spa-scenes{gap:3px}.spa-scenes button{width:32px;height:36px;border-radius:6px}.spa-scenes img{border-radius:3px}
+  .spa-amenities-inner{padding:20px 18px;gap:18px 10px}.spa-amenity{gap:8px}.spa-amenity>div:first-child{width:34px;height:34px}.spa-amenity svg{width:16px}
+  .spa-site .spa-amenity h3{font-size:13px!important}.spa-site .spa-amenity p{font-size:11px!important}
+  .spa-home h2{font-size:32px}.spa-home .card-hover.flex{padding:20px;gap:14px}.spa-home .card-hover.flex>div:first-child{width:46px;height:46px}
+  .haven-category{aspect-ratio:.94}.haven-category h3{font-size:16px;line-height:1.2}.haven-category .p-6{padding:12px}
+  .haven-recovery .recovery-photo{flex-basis:57px;height:66px}.recovery-option{gap:12px;padding:10px}
+  .spa-offer-preview{width:94px}.spa-booking>section.sticky,.spa-menu>section.sticky{top:64px}
+  .spa-booking>section.sticky{padding-block:12px}.spa-booking>section.sticky .mx-4{margin-inline:4px}
+  .spa-about .absolute.-left-8{left:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .spa-site *, .spa-site *::before,.spa-site *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
