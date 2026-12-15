@@ -1,16 +1,24 @@
+import { isValidPhoneNumber } from "libphonenumber-js";
 import { randomInt, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { paymentCookieName, paymentCookieValue } from "@/lib/paysolutions";
 import {
-  paymentCookieName,
-  paymentCookieValue,
-} from "@/lib/paysolutions";
-import { createHostedPayment, hostedPaymentConfig } from "@/lib/paysolutions-hosted";
+  createHostedPayment,
+  hostedPaymentConfig,
+} from "@/lib/paysolutions-hosted";
 import { paymentDatabase } from "@/lib/payment-booking";
 import { priceTreatments } from "@/lib/payment-pricing";
 export async function POST(request: NextRequest) {
   try {
-    if (process.env.PAYSOLUTIONS_ENABLED !== 'true') {
-      return NextResponse.json({ success: false, error: 'Online payment is being set up. Please contact Royal Wellness Spa on 090-596-9666 to arrange your booking.' }, { status: 503 });
+    if (process.env.PAYSOLUTIONS_ENABLED !== "true") {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Online payment is being set up. Please contact Royal Wellness Spa on 090-596-9666 to arrange your booking.",
+        },
+        { status: 503 },
+      );
     }
     hostedPaymentConfig();
     const body = await request.json();
@@ -24,7 +32,8 @@ export async function POST(request: NextRequest) {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email) ||
       customer.email.length > 50 ||
       typeof customer.phone !== "string" ||
-      !customer.phone.trim() ||
+      !/^\+[1-9]\d{6,14}$/.test(customer.phone) ||
+      !isValidPhoneNumber(customer.phone) ||
       customer.phone.length > 50 ||
       customer.firstName.length > 100 ||
       customer.lastName.length > 100

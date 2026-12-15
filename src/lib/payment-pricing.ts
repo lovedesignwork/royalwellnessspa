@@ -1,4 +1,4 @@
-import { treatments } from "./spa-data";
+import { treatments, durationOptions } from "./spa-data";
 export type CheckoutTreatment = {
   treatmentId: number;
   guestName: string;
@@ -16,13 +16,9 @@ export function priceTreatments(
     const t = treatments.find((t) => t.id === item.treatmentId);
     if (!t || typeof item.guestName !== "string" || item.guestName.length > 100)
       throw new Error("Invalid treatment.");
-    const durations = t.duration.split(" / ").map((d) => d.trim());
-    const index = durations.indexOf(item.duration);
-    if (index < 0) throw new Error("Select a valid treatment duration.");
-    const prices = t.price
-      .split(" / ")
-      .map((p) => Number(p.replace(/[^\d]/g, "")));
-    subtotal += prices[index] || prices[0] || t.priceValue;
+    const option = durationOptions(t).find((o) => o.duration === item.duration);
+    if (!option?.price) throw new Error("Select a valid treatment duration.");
+    subtotal += option.price;
     guests += t.isCouple ? 2 : 1;
     return `${item.guestName.replace(/[<>&"']/g, "")}: ${t.name} (${item.duration})`;
   });

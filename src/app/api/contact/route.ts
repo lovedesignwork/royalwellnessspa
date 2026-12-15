@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { insertSpaContact } from '@/lib/supabase-rpch';
-import { ADMIN_RECIPIENTS, SENDER_EMAIL, REPLY_TO_EMAIL } from '@/lib/email';
+import { isValidPhoneNumber } from "libphonenumber-js";
+import { NextRequest, NextResponse } from "next/server";
+import { insertSpaContact } from "@/lib/supabase-rpch";
+import { ADMIN_RECIPIENTS, SENDER_EMAIL, REPLY_TO_EMAIL } from "@/lib/email";
 
 interface ContactRequest {
   name: string;
@@ -16,21 +17,35 @@ interface ContactRequest {
 export async function POST(request: NextRequest) {
   try {
     const body: ContactRequest = await request.json();
-    const { name, email, phone, country, inquiryType, subject, message, _ts } = body;
+    const { name, email, phone, country, inquiryType, subject, message, _ts } =
+      body;
+    if (
+      phone &&
+      (typeof phone !== "string" ||
+        !/^\+[1-9]\d{6,14}$/.test(phone) ||
+        !isValidPhoneNumber(phone))
+    )
+      return NextResponse.json(
+        { error: "Invalid international number" },
+        { status: 400 },
+      );
 
     // Basic anti-spam: form should be filled at least 3 seconds after load
     if (_ts && Date.now() - _ts < 3000) {
       return NextResponse.json(
-        { success: false, error: 'Please take your time filling out the form.' },
-        { status: 400 }
+        {
+          success: false,
+          error: "Please take your time filling out the form.",
+        },
+        { status: 400 },
       );
     }
 
     // Validate required fields
     if (!name || !email || !message) {
       return NextResponse.json(
-        { success: false, error: 'Name, email, and message are required' },
-        { status: 400 }
+        { success: false, error: "Name, email, and message are required" },
+        { status: 400 },
       );
     }
 
@@ -43,23 +58,23 @@ export async function POST(request: NextRequest) {
       phone,
       subject,
       message,
-      inquiry_type: inquiryType || 'general',
-      inquiry_type_label: inquiryType || 'General Inquiry',
+      inquiry_type: inquiryType || "general",
+      inquiry_type_label: inquiryType || "General Inquiry",
     });
 
     if (result.ok && result.id) {
       submissionId = result.id;
     } else {
-      console.error('Contact submission to Supabase failed:', result.error);
+      console.error("Contact submission to Supabase failed:", result.error);
     }
 
-    const referenceNumber = submissionId 
-      ? `RWS-${submissionId.slice(0, 8).toUpperCase()}` 
+    const referenceNumber = submissionId
+      ? `RWS-${submissionId.slice(0, 8).toUpperCase()}`
       : `RWS-${Date.now()}`;
 
     // Send emails via Resend if API key is available
     if (process.env.RESEND_API_KEY) {
-      const { Resend } = await import('resend');
+      const { Resend } = await import("resend");
       const resend = new Resend(process.env.RESEND_API_KEY);
 
       // Send notification to admin
@@ -67,7 +82,7 @@ export async function POST(request: NextRequest) {
         from: SENDER_EMAIL,
         to: [...ADMIN_RECIPIENTS],
         replyTo: email,
-        subject: `🧘 New Spa Inquiry: ${subject || inquiryType || 'General'} - Ref: ${referenceNumber}`,
+        subject: `🧘 New Spa Inquiry: ${subject || inquiryType || "General"} - Ref: ${referenceNumber}`,
         html: generateAdminEmailHtml({
           name,
           email,
@@ -99,14 +114,14 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Your message has been sent successfully.',
+      message: "Your message has been sent successfully.",
       referenceNumber,
     });
   } catch (error) {
-    console.error('Contact API error:', error);
+    console.error("Contact API error:", error);
     return NextResponse.json(
-      { success: false, error: 'Internal server error' },
-      { status: 500 }
+      { success: false, error: "Internal server error" },
+      { status: 500 },
     );
   }
 }
@@ -144,24 +159,32 @@ function generateAdminEmailHtml(data: {
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #333; font-weight: bold; font-size: 14px;">Phone:</td>
-            <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.phone || 'Not provided'}</td>
+            <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.phone || "Not provided"}</td>
           </tr>
-          ${data.country ? `
+          ${
+            data.country
+              ? `
           <tr>
             <td style="padding: 10px 0; color: #333; font-weight: bold; font-size: 14px;">Country:</td>
             <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.country}</td>
           </tr>
-          ` : ''}
+          `
+              : ""
+          }
           <tr>
             <td style="padding: 10px 0; color: #333; font-weight: bold; font-size: 14px;">Inquiry Type:</td>
-            <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.inquiryType || 'General Inquiry'}</td>
+            <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.inquiryType || "General Inquiry"}</td>
           </tr>
-          ${data.subject ? `
+          ${
+            data.subject
+              ? `
           <tr>
             <td style="padding: 10px 0; color: #333; font-weight: bold; font-size: 14px;">Subject:</td>
             <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.subject}</td>
           </tr>
-          ` : ''}
+          `
+              : ""
+          }
         </table>
         
         <div style="background-color: white; padding: 20px; border-left: 4px solid #B8974F; margin: 24px 0;">
@@ -170,7 +193,7 @@ function generateAdminEmailHtml(data: {
         </div>
         
         <p style="color: #888; font-size: 12px; margin-top: 30px; text-align: center;">
-          Submitted on ${new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Bangkok' })} (Bangkok Time)
+          Submitted on ${new Date().toLocaleString("en-US", { dateStyle: "full", timeStyle: "short", timeZone: "Asia/Bangkok" })} (Bangkok Time)
         </p>
       </div>
       <div style="background-color: #1a1a1a; padding: 20px; text-align: center;">
@@ -220,14 +243,18 @@ function generateCustomerEmailHtml(data: {
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #333; font-weight: bold; font-size: 14px;">Phone:</td>
-            <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.phone || 'Not provided'}</td>
+            <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.phone || "Not provided"}</td>
           </tr>
-          ${data.subject ? `
+          ${
+            data.subject
+              ? `
           <tr>
             <td style="padding: 10px 0; color: #333; font-weight: bold; font-size: 14px;">Subject:</td>
             <td style="padding: 10px 0; color: #666; font-size: 14px;">${data.subject}</td>
           </tr>
-          ` : ''}
+          `
+              : ""
+          }
         </table>
         
         <div style="background-color: #faf9f7; padding: 16px; border-left: 3px solid #B8974F; margin: 20px 0;">

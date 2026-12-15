@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -96,7 +97,9 @@ export default function BlogEditor({ initial }: { initial: BlogPost }) {
           {post.status}
         </span>
         {post.status === "published" && (
-          <Link href={`/blog/${post.slug}`}>View live ↗</Link>
+          <Link href={`/blog/${post.slug}`}>
+            View live <ArrowUpRight size={15} className="inline" aria-hidden />
+          </Link>
         )}
       </div>
       <p role="status" className="p-3 bg-white">

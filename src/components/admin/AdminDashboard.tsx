@@ -1,26 +1,25 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
-import { format } from 'date-fns';
+import StyledSelect from "../StyledSelect";
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import { format } from "date-fns";
 import {
   LayoutDashboard,
   Calendar,
   Users,
-  CreditCard,
   LogOut,
   Search,
-  ChevronDown,
   Check,
   X,
   Clock,
   TrendingUp,
   DollarSign,
   Eye,
-} from 'lucide-react';
-import type { User } from '@supabase/supabase-js';
+} from "lucide-react";
+import type { User } from "@supabase/supabase-js";
 
 interface Booking {
   id: string;
@@ -53,83 +52,110 @@ interface AdminDashboardProps {
   stats: Stats | null;
 }
 
-type TabType = 'overview' | 'bookings';
+type TabType = "overview" | "bookings";
 
-export default function AdminDashboard({ user, bookings, stats }: AdminDashboardProps) {
+export default function AdminDashboard({
+  user,
+  bookings,
+  stats,
+}: AdminDashboardProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<TabType>('overview');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [activeTab, setActiveTab] = useState<TabType>("overview");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
 
   const handleLogout = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push('/xadmin/login');
+    router.push("/xadmin/login");
     router.refresh();
   };
 
   const filteredBookings = bookings.filter((booking) => {
     const matchesSearch =
       booking.reference.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      booking.customer_first_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      booking.customer_last_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      booking.customer_first_name
+        .toLowerCase()
+        .includes(searchQuery.toLowerCase()) ||
+      booking.customer_last_name
+        .toLowerCase()
+        .includes(searchQuery.toLowerCase()) ||
       booking.customer_email.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesStatus = statusFilter === 'all' || booking.status === statusFilter;
+    const matchesStatus =
+      statusFilter === "all" || booking.status === statusFilter;
 
     return matchesSearch && matchesStatus;
   });
 
   const updateBookingStatus = async (bookingId: string, newStatus: string) => {
     const supabase = createClient();
-    await supabase.from('spa_reservations').update({ status: newStatus }).eq('id', bookingId);
+    await supabase
+      .from("spa_reservations")
+      .update({ status: newStatus })
+      .eq("id", bookingId);
     router.refresh();
   };
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      confirmed: 'bg-green-100 text-green-700',
-      pending: 'bg-yellow-100 text-yellow-700',
-      cancelled: 'bg-red-100 text-red-700',
-      completed: 'bg-blue-100 text-blue-700',
-      payment_failed: 'bg-red-100 text-red-700',
+      confirmed: "bg-green-100 text-green-700",
+      pending: "bg-yellow-100 text-yellow-700",
+      cancelled: "bg-red-100 text-red-700",
+      completed: "bg-blue-100 text-blue-700",
+      payment_failed: "bg-red-100 text-red-700",
     };
-    return styles[status] || 'bg-gray-100 text-gray-700';
+    return styles[status] || "bg-gray-100 text-gray-700";
   };
 
   const getPaymentBadge = (status: string) => {
     const styles: Record<string, string> = {
-      paid: 'bg-green-100 text-green-700',
-      pending: 'bg-yellow-100 text-yellow-700',
-      failed: 'bg-red-100 text-red-700',
+      paid: "bg-green-100 text-green-700",
+      pending: "bg-yellow-100 text-yellow-700",
+      failed: "bg-red-100 text-red-700",
     };
-    return styles[status] || 'bg-gray-100 text-gray-700';
+    return styles[status] || "bg-gray-100 text-gray-700";
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <aside className="fixed left-0 top-0 bottom-0 w-64 bg-charcoal text-white">
+      <aside className="lg:fixed left-0 top-0 bottom-0 lg:w-64 bg-charcoal text-white">
         <div className="p-6 border-b border-white/10">
           <h1 className="font-display text-xl">ROYAL WELLNESS</h1>
           <p className="text-gold text-xs tracking-[0.2em]">ADMIN</p>
         </div>
 
-        <div className="px-6 py-3"><Link href="/xadmin/blog" className="text-gold underline">Manage blog articles →</Link></div>
-          <nav className="p-4">
+        <div className="px-6 py-3">
+          <Link href="/xadmin/blog" className="text-gold underline">
+            Manage blog articles
+          </Link>
+          <Link
+            className="block py-3 text-gold underline"
+            prefetch={false}
+            href="/xadmin/analytics"
+          >
+            ChatGPT traffic
+          </Link>
+        </div>
+        <nav className="p-4">
           <button
-            onClick={() => setActiveTab('overview')}
+            onClick={() => setActiveTab("overview")}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-sm text-sm font-body transition-colors ${
-              activeTab === 'overview' ? 'bg-gold text-white' : 'text-white/70 hover:bg-white/5'
+              activeTab === "overview"
+                ? "bg-gold text-white"
+                : "text-white/70 hover:bg-white/5"
             }`}
           >
             <LayoutDashboard className="w-4 h-4" />
             Overview
           </button>
           <button
-            onClick={() => setActiveTab('bookings')}
+            onClick={() => setActiveTab("bookings")}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-sm text-sm font-body transition-colors ${
-              activeTab === 'bookings' ? 'bg-gold text-white' : 'text-white/70 hover:bg-white/5'
+              activeTab === "bookings"
+                ? "bg-gold text-white"
+                : "text-white/70 hover:bg-white/5"
             }`}
           >
             <Calendar className="w-4 h-4" />
@@ -157,8 +183,8 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
         </div>
       </aside>
 
-      <main className="ml-64 p-8">
-        {activeTab === 'overview' && (
+      <main className="lg:ml-64 p-4 lg:p-8">
+        {activeTab === "overview" && (
           <>
             <div className="mb-8">
               <h2 className="font-display text-3xl text-charcoal">Dashboard</h2>
@@ -202,9 +228,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                 <p className="font-display text-3xl text-charcoal">
                   {stats?.pending_bookings || 0}
                 </p>
-                <p className="font-body text-sm text-charcoal/60">
-                  Pending
-                </p>
+                <p className="font-body text-sm text-charcoal/60">Pending</p>
               </div>
 
               <div className="bg-white p-6 rounded-sm shadow-sm">
@@ -247,23 +271,31 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                   </thead>
                   <tbody>
                     {bookings.slice(0, 5).map((booking) => (
-                      <tr key={booking.id} className="border-b border-gray-50 hover:bg-gray-50">
+                      <tr
+                        key={booking.id}
+                        className="border-b border-gray-50 hover:bg-gray-50"
+                      >
                         <td className="py-3 px-4 font-body text-sm">
                           {booking.reference}
                         </td>
                         <td className="py-3 px-4 font-body text-sm">
-                          {booking.customer_first_name} {booking.customer_last_name}
+                          {booking.customer_first_name}{" "}
+                          {booking.customer_last_name}
                         </td>
                         <td className="py-3 px-4 font-body text-sm text-charcoal/70">
                           {booking.treatment_name}
                         </td>
                         <td className="py-3 px-4 font-body text-sm text-charcoal/70">
-                          {format(new Date(booking.booking_date), 'MMM d, yyyy')} at {booking.booking_time}
+                          {format(
+                            new Date(booking.booking_date),
+                            "MMM d, yyyy",
+                          )}{" "}
+                          at {booking.booking_time}
                         </td>
                         <td className="py-3 px-4">
                           <span
                             className={`px-2 py-1 text-xs font-body rounded-sm ${getStatusBadge(
-                              booking.status
+                              booking.status,
                             )}`}
                           >
                             {booking.status}
@@ -278,11 +310,13 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
           </>
         )}
 
-        {activeTab === 'bookings' && (
+        {activeTab === "bookings" && (
           <>
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <h2 className="font-display text-3xl text-charcoal">Bookings</h2>
+                <h2 className="font-display text-3xl text-charcoal">
+                  Bookings
+                </h2>
                 <p className="font-body text-sm text-charcoal/60">
                   Manage all spa bookings
                 </p>
@@ -302,18 +336,24 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                   />
                 </div>
                 <div className="relative">
-                  <select
+                  <StyledSelect
+                    label="Booking status"
                     value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
-                    className="appearance-none px-4 py-2 pr-10 border border-gray-200 font-body text-sm bg-white"
-                  >
-                    <option value="all">All Status</option>
-                    <option value="pending">Pending</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="completed">Completed</option>
-                    <option value="cancelled">Cancelled</option>
-                  </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal/40 pointer-events-none" />
+                    onChange={setStatusFilter}
+                    options={[
+                      "all",
+                      "pending",
+                      "confirmed",
+                      "completed",
+                      "cancelled",
+                    ].map((value) => ({
+                      value,
+                      label:
+                        value === "all"
+                          ? "All statuses"
+                          : value[0].toUpperCase() + value.slice(1),
+                    }))}
+                  />
                 </div>
               </div>
             </div>
@@ -350,13 +390,17 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                 </thead>
                 <tbody>
                   {filteredBookings.map((booking) => (
-                    <tr key={booking.id} className="border-b border-gray-50 hover:bg-gray-50">
+                    <tr
+                      key={booking.id}
+                      className="border-b border-gray-50 hover:bg-gray-50"
+                    >
                       <td className="py-4 px-6 font-body text-sm font-medium">
                         {booking.reference}
                       </td>
                       <td className="py-4 px-6">
                         <p className="font-body text-sm">
-                          {booking.customer_first_name} {booking.customer_last_name}
+                          {booking.customer_first_name}{" "}
+                          {booking.customer_last_name}
                         </p>
                         <p className="font-body text-xs text-charcoal/50">
                           {booking.customer_email}
@@ -366,7 +410,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                         {booking.treatment_name}
                       </td>
                       <td className="py-4 px-6 font-body text-sm text-charcoal/70">
-                        {format(new Date(booking.booking_date), 'MMM d, yyyy')}
+                        {format(new Date(booking.booking_date), "MMM d, yyyy")}
                         <br />
                         <span className="text-xs">{booking.booking_time}</span>
                       </td>
@@ -376,7 +420,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                       <td className="py-4 px-6">
                         <span
                           className={`px-2 py-1 text-xs font-body rounded-sm ${getStatusBadge(
-                            booking.status
+                            booking.status,
                           )}`}
                         >
                           {booking.status}
@@ -385,7 +429,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                       <td className="py-4 px-6">
                         <span
                           className={`px-2 py-1 text-xs font-body rounded-sm ${getPaymentBadge(
-                            booking.payment_status
+                            booking.payment_status,
                           )}`}
                         >
                           {booking.payment_status}
@@ -400,17 +444,21 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                           >
                             <Eye className="w-4 h-4" />
                           </button>
-                          {booking.status === 'pending' && (
+                          {booking.status === "pending" && (
                             <>
                               <button
-                                onClick={() => updateBookingStatus(booking.id, 'confirmed')}
+                                onClick={() =>
+                                  updateBookingStatus(booking.id, "confirmed")
+                                }
                                 className="p-1 text-green-600 hover:text-green-700"
                                 title="Confirm"
                               >
                                 <Check className="w-4 h-4" />
                               </button>
                               <button
-                                onClick={() => updateBookingStatus(booking.id, 'cancelled')}
+                                onClick={() =>
+                                  updateBookingStatus(booking.id, "cancelled")
+                                }
                                 className="p-1 text-red-600 hover:text-red-700"
                                 title="Cancel"
                               >
@@ -418,9 +466,11 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                               </button>
                             </>
                           )}
-                          {booking.status === 'confirmed' && (
+                          {booking.status === "confirmed" && (
                             <button
-                              onClick={() => updateBookingStatus(booking.id, 'completed')}
+                              onClick={() =>
+                                updateBookingStatus(booking.id, "completed")
+                              }
                               className="p-1 text-blue-600 hover:text-blue-700"
                               title="Mark Complete"
                             >
@@ -452,7 +502,10 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                 <h3 className="font-display text-xl text-charcoal">
                   Booking Details
                 </h3>
-                <button onClick={() => setSelectedBooking(null)} className="text-charcoal/50 hover:text-charcoal">
+                <button
+                  onClick={() => setSelectedBooking(null)}
+                  className="text-charcoal/50 hover:text-charcoal"
+                >
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -472,7 +525,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                     </p>
                     <span
                       className={`px-2 py-1 text-xs font-body rounded-sm ${getStatusBadge(
-                        selectedBooking.status
+                        selectedBooking.status,
                       )}`}
                     >
                       {selectedBooking.status}
@@ -495,7 +548,10 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                       Date
                     </p>
                     <p className="font-body text-sm">
-                      {format(new Date(selectedBooking.booking_date), 'EEEE, MMMM d, yyyy')}
+                      {format(
+                        new Date(selectedBooking.booking_date),
+                        "EEEE, MMMM d, yyyy",
+                      )}
                     </p>
                   </div>
                   <div>
@@ -515,7 +571,8 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                     Customer Information
                   </p>
                   <p className="font-body text-sm">
-                    {selectedBooking.customer_first_name} {selectedBooking.customer_last_name}
+                    {selectedBooking.customer_first_name}{" "}
+                    {selectedBooking.customer_last_name}
                   </p>
                   <p className="font-body text-sm text-charcoal/70">
                     {selectedBooking.customer_email}
@@ -553,7 +610,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                     </p>
                     <span
                       className={`px-2 py-1 text-xs font-body rounded-sm ${getPaymentBadge(
-                        selectedBooking.payment_status
+                        selectedBooking.payment_status,
                       )}`}
                     >
                       {selectedBooking.payment_status}
@@ -566,7 +623,7 @@ export default function AdminDashboard({ user, bookings, stats }: AdminDashboard
                     Created At
                   </p>
                   <p className="font-body text-sm text-charcoal/70">
-                    {format(new Date(selectedBooking.created_at), 'PPpp')}
+                    {format(new Date(selectedBooking.created_at), "PPpp")}
                   </p>
                 </div>
               </div>

@@ -1,13 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import { CheckCircle2, XCircle, Clock, ArrowRight } from 'lucide-react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { paidReturn } from "@/components/GoogleAnalytics";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { CheckCircle2, XCircle, Clock, ArrowRight } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
-type ResultStatus = 'loading' | 'success' | 'failed' | 'pending';
+type ResultStatus = "loading" | "success" | "failed" | "pending";
 
 interface BookingInfo {
   reference: string;
@@ -27,9 +28,18 @@ const PAYMENT_MAX_ATTEMPTS = 12;
 
 export default function PaymentResultClient() {
   const searchParams = useSearchParams();
-  const gateway = searchParams.get('gateway');
-  const bookingRef = searchParams.get('refno') || searchParams.get('refNo') || searchParams.get('RefNo') || searchParams.get('ReferenceNo') || searchParams.get('referenceNo') || searchParams.get('invoiceNo') || '';
-  const [status, setStatus] = useState<ResultStatus>(() => bookingRef ? 'loading' : 'pending');
+  const gateway = searchParams.get("gateway");
+  const bookingRef =
+    searchParams.get("refno") ||
+    searchParams.get("refNo") ||
+    searchParams.get("RefNo") ||
+    searchParams.get("ReferenceNo") ||
+    searchParams.get("referenceNo") ||
+    searchParams.get("invoiceNo") ||
+    "";
+  const [status, setStatus] = useState<ResultStatus>(() =>
+    bookingRef ? "loading" : "pending",
+  );
   const [bookingInfo, setBookingInfo] = useState<BookingInfo | null>(null);
   const pollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -48,11 +58,14 @@ export default function PaymentResultClient() {
       attempts += 1;
 
       try {
-        const statusUrl = new URL(`/api/payment/status`, window.location.origin);
-        statusUrl.searchParams.set('bookingRef', bookingRef);
+        const statusUrl = new URL(
+          `/api/payment/status`,
+          window.location.origin,
+        );
+        statusUrl.searchParams.set("bookingRef", bookingRef);
 
         const response = await fetch(statusUrl.toString(), {
-          cache: 'no-store',
+          cache: "no-store",
         });
 
         if (response.ok) {
@@ -60,36 +73,43 @@ export default function PaymentResultClient() {
           if (data.booking) {
             setBookingInfo(data.booking);
 
-
-            if (data.booking.payment_status === 'paid') {
+            if (data.booking.payment_status === "paid") {
               resolved = true;
-              setStatus('success');
+              setStatus("success");
+              if (
+                data.booking.status === "confirmed" &&
+                data.booking.reference === bookingRef
+              )
+                void paidReturn(bookingRef);
               return;
             }
 
             if (
-              data.booking.payment_status === 'failed' ||
-              data.booking.status === 'payment_failed' ||
-              data.booking.status === 'cancelled'
+              data.booking.payment_status === "failed" ||
+              data.booking.status === "payment_failed" ||
+              data.booking.status === "cancelled"
             ) {
               resolved = true;
-              setStatus('failed');
+              setStatus("failed");
               return;
             }
           }
         }
       } catch (error) {
-        console.error('Failed to verify payment status:', error);
+        console.error("Failed to verify payment status:", error);
       }
 
       if (attempts < PAYMENT_MAX_ATTEMPTS) {
         pollTimeout.current = setTimeout(checkStatus, PAYMENT_POLL_INTERVAL);
       } else if (!cancelled && !resolved) {
-        setStatus('pending');
+        setStatus("pending");
       }
     };
 
-    pollTimeout.current = setTimeout(() => { setStatus('loading'); void checkStatus(); }, 0);
+    pollTimeout.current = setTimeout(() => {
+      setStatus("loading");
+      void checkStatus();
+    }, 0);
 
     return () => {
       cancelled = true;
@@ -103,8 +123,12 @@ export default function PaymentResultClient() {
     if (!bookingInfo) {
       return bookingRef ? (
         <div className="bg-cream rounded-2xl p-5 mb-6 text-left">
-          <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">Reference</p>
-          <p className="font-display text-2xl text-gold break-all">{bookingRef}</p>
+          <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">
+            Reference
+          </p>
+          <p className="font-display text-2xl text-gold break-all">
+            {bookingRef}
+          </p>
         </div>
       ) : null;
     }
@@ -112,18 +136,26 @@ export default function PaymentResultClient() {
     return (
       <div className="bg-cream rounded-2xl p-6 mb-6 text-left space-y-3">
         <div>
-          <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">Reference</p>
-          <p className="font-display text-2xl text-gold break-all">{bookingInfo.reference}</p>
+          <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">
+            Reference
+          </p>
+          <p className="font-display text-2xl text-gold break-all">
+            {bookingInfo.reference}
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-4 pt-3 border-t border-charcoal/10">
           <div>
-            <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">Date</p>
+            <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">
+              Date
+            </p>
             <p className="font-body text-sm text-charcoal font-medium">
               {bookingInfo.booking_date}
             </p>
           </div>
           <div>
-            <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">Time</p>
+            <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide">
+              Time
+            </p>
             <p className="font-body text-sm text-charcoal font-medium">
               {bookingInfo.booking_time}
             </p>
@@ -133,10 +165,14 @@ export default function PaymentResultClient() {
           <p className="font-body text-xs text-charcoal/60 uppercase tracking-wide mb-1">
             Treatment
           </p>
-          <p className="font-body text-sm text-charcoal">{bookingInfo.treatment_name}</p>
+          <p className="font-body text-sm text-charcoal">
+            {bookingInfo.treatment_name}
+          </p>
         </div>
         <div className="pt-3 border-t border-charcoal/10 flex justify-between items-center">
-          <span className="font-body text-xs text-charcoal/60 uppercase tracking-wide">Total</span>
+          <span className="font-body text-xs text-charcoal/60 uppercase tracking-wide">
+            Total
+          </span>
           <span className="font-display text-xl text-gold">
             ฿{bookingInfo.amount?.toLocaleString()}
           </span>
@@ -145,14 +181,16 @@ export default function PaymentResultClient() {
     );
   };
 
-  if (status === 'loading') {
+  if (status === "loading") {
     return (
       <>
         <Header />
         <main className="min-h-screen bg-background flex items-center justify-center pt-24">
           <div className="text-center">
             <div className="w-16 h-16 border-4 border-gold/30 border-t-gold rounded-full animate-spin mx-auto mb-6" />
-            <p className="font-display text-2xl text-charcoal mb-2">Processing Payment</p>
+            <p className="font-display text-2xl text-charcoal mb-2">
+              Processing Payment
+            </p>
             <p className="font-body text-charcoal/60">
               Please wait while we confirm your payment...
             </p>
@@ -168,7 +206,7 @@ export default function PaymentResultClient() {
       <Header />
       <main className="min-h-screen bg-background flex items-center justify-center py-24 px-6">
         <div className="max-w-lg w-full bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center">
-          {status === 'success' && (
+          {status === "success" && (
             <>
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <CheckCircle2 className="w-12 h-12 text-green-600" />
@@ -177,18 +215,18 @@ export default function PaymentResultClient() {
                 Payment Successful!
               </h1>
               <p className="font-body text-charcoal/70 mb-6">
-                Your booking has been confirmed. We look forward to welcoming you at Royal Wellness
-                Spa.
+                Your booking has been confirmed. We look forward to welcoming
+                you at Royal Wellness Spa.
               </p>
               {renderBookingDetails()}
               <p className="font-body text-sm text-charcoal/60 mb-6">
-                A confirmation email has been sent to your inbox. Please check your spam folder if
-                you don&apos;t see it.
+                A confirmation email has been sent to your inbox. Please check
+                your spam folder if you don&apos;t see it.
               </p>
             </>
           )}
 
-          {status === 'failed' && (
+          {status === "failed" && (
             <>
               <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <XCircle className="w-12 h-12 text-red-600" />
@@ -197,15 +235,15 @@ export default function PaymentResultClient() {
                 Payment Failed
               </h1>
               <p className="font-body text-charcoal/70 mb-6">
-                We were unable to process your payment. If you received a payment receipt,
-                please contact our team using the reference below and we will finish your booking
-                manually.
+                We were unable to process your payment. If you received a
+                payment receipt, please contact our team using the reference
+                below and we will finish your booking manually.
               </p>
               {renderBookingDetails()}
             </>
           )}
 
-          {status === 'pending' && (
+          {status === "pending" && (
             <>
               <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Clock className="w-12 h-12 text-amber-600" />
@@ -214,14 +252,15 @@ export default function PaymentResultClient() {
                 Payment Awaiting Verification
               </h1>
               <p className="font-body text-charcoal/70 mb-6">
-                {gateway === '2c2p' || gateway === 'paysolutions'
-                  ? 'If your payment was successful, you will receive a confirmation email shortly. Please contact the spa if confirmation does not arrive.'
-                  : 'We will get back to you with confirmation of your booking soon.'}
+                {gateway === "2c2p" || gateway === "paysolutions"
+                  ? "If your payment was successful, you will receive a confirmation email shortly. Please contact the spa if confirmation does not arrive."
+                  : "We will get back to you with confirmation of your booking soon."}
               </p>
               {renderBookingDetails()}
-              {(gateway === '2c2p' || gateway === 'paysolutions') && (
+              {(gateway === "2c2p" || gateway === "paysolutions") && (
                 <p className="font-body text-sm text-charcoal/60 mb-6">
-                  Please keep your payment receipt for reference. Contact the spa on 090-596-9666 if you need help.
+                  Please keep your payment receipt for reference. Contact the
+                  spa on 090-596-9666 if you need help.
                 </p>
               )}
             </>

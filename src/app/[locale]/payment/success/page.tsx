@@ -1,15 +1,16 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import { CheckCircle } from 'lucide-react';
+import { LoaderCircle } from "lucide-react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { CheckCircle } from "lucide-react";
 
 function SuccessContent() {
   const searchParams = useSearchParams();
-  const ref = searchParams.get('ref');
+  const ref = searchParams.get("ref");
 
   return (
     <>
@@ -23,7 +24,8 @@ function SuccessContent() {
             Payment Successful!
           </h1>
           <p className="font-body text-charcoal/70 mb-6">
-            Your booking has been confirmed. We look forward to welcoming you at Royal Wellness Spa.
+            Your booking has been confirmed. We look forward to welcoming you at
+            Royal Wellness Spa.
           </p>
           {ref && (
             <p className="font-body text-sm text-charcoal/60 mb-8">
@@ -45,7 +47,13 @@ function SuccessContent() {
 
 export default function PaymentSuccessPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin text-4xl">⟳</div></div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <LoaderCircle className="animate-spin" aria-hidden />
+        </div>
+      }
+    >
       <SuccessContent />
     </Suspense>
   );

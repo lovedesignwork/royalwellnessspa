@@ -1,15 +1,16 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import { XCircle } from 'lucide-react';
+import { LoaderCircle } from "lucide-react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { XCircle } from "lucide-react";
 
 function FailContent() {
   const searchParams = useSearchParams();
-  const ref = searchParams.get('ref');
+  const ref = searchParams.get("ref");
 
   return (
     <>
@@ -23,7 +24,8 @@ function FailContent() {
             Payment Failed
           </h1>
           <p className="font-body text-charcoal/70 mb-6">
-            Unfortunately, your payment could not be processed. Please try again or contact us for assistance.
+            Unfortunately, your payment could not be processed. Please try again
+            or contact us for assistance.
           </p>
           {ref && (
             <p className="font-body text-sm text-charcoal/60 mb-8">
@@ -53,7 +55,13 @@ function FailContent() {
 
 export default function PaymentFailPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin text-4xl">⟳</div></div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <LoaderCircle className="animate-spin" aria-hidden />
+        </div>
+      }
+    >
       <FailContent />
     </Suspense>
   );

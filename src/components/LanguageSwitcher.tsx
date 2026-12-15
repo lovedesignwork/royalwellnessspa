@@ -8,7 +8,9 @@ interface LanguageSwitcherProps {
   isScrolled?: boolean;
 }
 
-export default function LanguageSwitcher({ isScrolled = false }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({
+  isScrolled = false,
+}: LanguageSwitcherProps) {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -16,18 +18,25 @@ export default function LanguageSwitcher({ isScrolled = false }: LanguageSwitche
 
   const switchLocale = (newLocale: "en" | "th") => {
     startTransition(() => {
-      router.replace(pathname, { locale: newLocale });
+      router.replace(
+        (pathname.startsWith("/blog") && newLocale === "th"
+          ? "/phuket-town-spa"
+          : pathname) + window.location.search,
+        { locale: newLocale },
+      );
     });
   };
 
   return (
-    <div className={`flex items-center gap-1 rounded-full p-1 ${
-      isScrolled ? "bg-cream/50" : "bg-white/10"
-    }`}>
+    <div
+      className={`flex items-center gap-1 rounded-full p-1 ${
+        isScrolled ? "bg-cream/50" : "bg-white/10"
+      }`}
+    >
       <button
         onClick={() => switchLocale("en")}
         disabled={isPending}
-        className={`px-3 py-1.5 rounded-full text-xs font-body font-medium transition-all ${
+        className={`px-3 py-1.5 min-h-11 rounded-full text-xs font-body font-medium transition-all ${
           locale === "en"
             ? isScrolled
               ? "bg-gold text-white"
@@ -42,7 +51,7 @@ export default function LanguageSwitcher({ isScrolled = false }: LanguageSwitche
       <button
         onClick={() => switchLocale("th")}
         disabled={isPending}
-        className={`px-3 py-1.5 rounded-full text-xs font-body font-medium transition-all ${
+        className={`px-3 py-1.5 min-h-11 rounded-full text-xs font-body font-medium transition-all ${
           locale === "th"
             ? isScrolled
               ? "bg-gold text-white"

@@ -1,4 +1,6 @@
+import { socialImage } from "@/lib/seo";
 import type { Metadata } from "next";
+import Schema from "@/components/Schema";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogCards from "@/components/blog/BlogCards";
@@ -10,12 +12,15 @@ export const metadata: Metadata = {
   description:
     "Explore practical guides to Thai massage, couples treatments, aromatherapy and relaxing spa visits in Phuket Town.",
   alternates: { canonical: `${SITE_URL}/blog` },
+  twitter: { card: "summary_large_image", images: [socialImage] },
   openGraph: {
     title: "The Wellness Journal | Royal Wellness Spa",
     description:
       "Thoughtful guides to treatments and making time for yourself in Phuket Town.",
     url: `${SITE_URL}/blog`,
     type: "website",
+    siteName: "Royal Wellness Spa Phuket",
+    images: [socialImage],
   },
 };
 export default async function BlogPage() {
@@ -23,6 +28,7 @@ export default async function BlogPage() {
   return (
     <>
       <Header />
+      <Schema locale="en" path="/blog" />
       <main className="blog-page">
         <div className="blog-container">
           <header className="blog-archive-header">

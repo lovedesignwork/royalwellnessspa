@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { getPublishedPosts } from "@/lib/blog/data";
 import BlogCards from "./BlogCards";
@@ -30,7 +31,8 @@ export default async function LatestArticles() {
               yourself in Phuket.
             </p>
             <Link href="/blog" className="blog-read">
-              Explore the blog ↗
+              Explore the blog{" "}
+              <ArrowUpRight size={15} className="inline" aria-hidden />
             </Link>
           </div>
         </div>

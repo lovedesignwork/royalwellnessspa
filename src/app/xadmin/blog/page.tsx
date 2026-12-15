@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireBlogAdmin } from "@/lib/blog/admin";
@@ -40,7 +41,7 @@ export default async function BlogAdmin() {
               </p>
             </div>
             <Link className="blog-read" href={`/xadmin/blog/${p.id}`}>
-              Edit →
+              Edit <ArrowUpRight size={15} className="inline" aria-hidden />
             </Link>
           </div>
         ))}

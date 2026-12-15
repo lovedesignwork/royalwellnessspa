@@ -1,10 +1,11 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import { AlertCircle } from 'lucide-react';
+import { LoaderCircle } from "lucide-react";
+import { Suspense } from "react";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { AlertCircle } from "lucide-react";
 
 function CancelContent() {
   return (
@@ -19,7 +20,8 @@ function CancelContent() {
             Payment Cancelled
           </h1>
           <p className="font-body text-charcoal/70 mb-8">
-            Your payment has been cancelled. Your booking has not been confirmed.
+            Your payment has been cancelled. Your booking has not been
+            confirmed.
           </p>
           <div className="flex gap-4 justify-center">
             <Link
@@ -44,7 +46,13 @@ function CancelContent() {
 
 export default function PaymentCancelPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin text-4xl">⟳</div></div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <LoaderCircle className="animate-spin" aria-hidden />
+        </div>
+      }
+    >
       <CancelContent />
     </Suspense>
   );

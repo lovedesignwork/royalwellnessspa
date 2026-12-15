@@ -1,27 +1,37 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { Link, usePathname } from '@/i18n/routing';
-import { useTranslations } from 'next-intl';
-import { X } from 'lucide-react';
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import { Link, usePathname } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
+import { X, ArrowUpRight } from "lucide-react";
 
-const STORAGE_KEY = 'rws_promo_seen';
+const STORAGE_KEY = "rws_promo_seen";
 
-export default function PromotionPopup({ inline = false }: { inline?: boolean }) {
+export default function PromotionPopup({
+  inline = false,
+}: {
+  inline?: boolean;
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const t = useTranslations('common');
+  const t = useTranslations("common");
   const pathname = usePathname();
 
   useEffect(() => {
     let alreadySeen = false;
     try {
-      alreadySeen = sessionStorage.getItem(STORAGE_KEY) === '1';
+      alreadySeen = sessionStorage.getItem(STORAGE_KEY) === "1";
     } catch {
       alreadySeen = false;
     }
 
-    if (inline || pathname === '/' || alreadySeen || pathname.startsWith('/blog')) return;
+    if (
+      inline ||
+      pathname === "/" ||
+      alreadySeen ||
+      pathname.startsWith("/blog")
+    )
+      return;
 
     const timer = setTimeout(() => setIsOpen(true), 900);
     return () => clearTimeout(timer);
@@ -30,7 +40,7 @@ export default function PromotionPopup({ inline = false }: { inline?: boolean })
   const close = () => {
     setIsOpen(false);
     try {
-      sessionStorage.setItem(STORAGE_KEY, '1');
+      sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
       // ignore storage errors (private mode, etc.)
     }
@@ -39,22 +49,30 @@ export default function PromotionPopup({ inline = false }: { inline?: boolean })
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
+      if (e.key === "Escape") close();
     };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  if (!isOpen) return inline ? (
-    <button type="button" className="spa-offer-preview" onClick={() => setIsOpen(true)} aria-haspopup="dialog">
-      <Image src="/images/promotion.jpg" width={154} height={218} alt="" />
-      <span>{t('specialOffer')} ↗</span>
-    </button>
-  ) : null;
+  if (!isOpen)
+    return inline ? (
+      <button
+        type="button"
+        className="spa-offer-preview"
+        onClick={() => setIsOpen(true)}
+        aria-haspopup="dialog"
+      >
+        <Image src="/images/promotion.jpg" width={154} height={218} alt="" />
+        <span>
+          {t("specialOffer")} <ArrowUpRight size={14} className="inline" />
+        </span>
+      </button>
+    ) : null;
 
   return (
     <div
@@ -93,7 +111,7 @@ export default function PromotionPopup({ inline = false }: { inline?: boolean })
           onClick={close}
           className="mt-4 inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-white font-body text-sm sm:text-base px-8 py-3 rounded-full shadow-lg transition-all hover:shadow-gold/30 hover:scale-105"
         >
-          {t('bookNow')}
+          {t("bookNow")}
         </Link>
       </div>
     </div>

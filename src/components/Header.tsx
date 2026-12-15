@@ -1,17 +1,20 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Link, usePathname } from '@/i18n/routing';
-import Image from 'next/image';
-import { Menu, X, ChevronRight, Phone, CalendarDays } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import LanguageSwitcher from './LanguageSwitcher';
+import { useState, useEffect, useRef } from "react";
+import { Link, usePathname } from "@/i18n/routing";
+import Image from "next/image";
+import { Menu, X, ArrowRight, CalendarDays } from "lucide-react";
+import { useTranslations, useLocale } from "next-intl";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header() {
+  const menu = useRef<HTMLDialogElement>(null);
+  const thai = useLocale() === "th";
+  const hide = () => menu.current?.close();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const t = useTranslations('nav');
-  const tCommon = useTranslations('common');
+  const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -19,22 +22,36 @@ export default function Header() {
       setIsScrolled(window.scrollY > 50);
     };
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const old = document.body.style.overflowY;
+    document.body.style.overflowY = "hidden";
+    const media = matchMedia("(min-width:1024px)");
+    media.addEventListener("change", hide);
+    return () => {
+      document.body.style.overflowY = old;
+      media.removeEventListener("change", hide);
+    };
+  }, [isMobileMenuOpen]);
   const navLinks = [
-    { href: '/', label: t('home') },
-    { href: '/treatments', label: t('treatments') },
-    { href: '/blog', label: t('blog') },
-    { href: '/about', label: t('about') },
-    { href: '/contact', label: t('contact') },
+    { href: "/", label: t("home") },
+    { href: "/treatments", label: t("treatments") },
+    { href: "/phuket-town-spa", label: thai ? "คู่มือสปา" : "Spa guide" },
+    { href: "/blog", label: thai ? "บทความ (EN)" : t("blog") },
+    { href: "/about", label: t("about") },
+    { href: "/contact", label: t("contact") },
   ];
 
   return (
     <>
       {/* Main Header */}
-      <header className={`spa-header fixed inset-x-0 top-0 z-50 ${isScrolled ? "is-scrolled" : ""}`}>
+      <header
+        className={`spa-header fixed inset-x-0 top-0 z-50 ${isScrolled ? "is-scrolled" : ""}`}
+      >
         <div className="max-w-7xl mx-auto px-6">
           <nav className="flex items-center justify-between">
             {/* Logo */}
@@ -53,12 +70,16 @@ export default function Header() {
             <div className="hidden lg:flex items-center">
               <div className="spa-navigation">
                 {navLinks.map((link) => {
-                  const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href !== "/" && pathname.startsWith(link.href));
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="spa-nav-link" aria-current={isActive ? "page" : undefined}
+                      locale={link.href === "/blog" && thai ? "en" : undefined}
+                      className="spa-nav-link"
+                      aria-current={isActive ? "page" : undefined}
                     >
                       {link.label}
                     </Link>
@@ -70,125 +91,108 @@ export default function Header() {
             {/* Language Switcher & CTA Button */}
             <div className="hidden lg:flex items-center gap-4">
               <LanguageSwitcher isScrolled={true} />
-              <Link
-                href="/book"
-                className="spa-nav-book"
-              >
-                <CalendarDays size={16} /><span>{tCommon('bookNow')}</span>
+              <Link href="/book" className="spa-nav-book">
+                <CalendarDays size={16} />
+                <span>{tCommon("bookNow")}</span>
               </Link>
             </div>
 
-            <div className="flex items-center gap-3 lg:hidden"><Link className="spa-nav-book" href="/book">{tCommon('bookNow')}</Link>
-            {/* Mobile Menu Button */}
-            <button
-              className="lg:hidden spa-menu-button"
-              aria-label="Open navigation" aria-expanded={isMobileMenuOpen}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button></div>
+            <div className="flex items-center gap-3 lg:hidden">
+              <Link className="spa-nav-book" href="/book">
+                {tCommon("bookNow")}
+              </Link>
+              {/* Mobile Menu Button */}
+              <button
+                className="lg:hidden spa-menu-button"
+                aria-label={thai ? "เปิดเมนู" : "Open navigation"}
+                aria-controls="spa-nav"
+                aria-expanded={isMobileMenuOpen}
+                onClick={() => {
+                  menu.current?.showModal();
+                  setIsMobileMenuOpen(true);
+                }}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
+              </button>
+            </div>
           </nav>
         </div>
       </header>
 
-      {/* Mobile Menu */}
-      <div
-        className={`fixed inset-0 z-[60] lg:hidden transition-all duration-500 ${
-          isMobileMenuOpen ? 'visible opacity-100 pointer-events-auto' : 'invisible opacity-0 pointer-events-none'
-        }`}
+      <dialog
+        ref={menu}
+        id="spa-nav"
+        aria-label={thai ? "เมนู" : "Navigation"}
+        onClose={() => setIsMobileMenuOpen(false)}
       >
-        {/* Backdrop */}
-        <div 
-          className="absolute inset-0 bg-charcoal/90 backdrop-blur-md"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-        
-        {/* Menu Content */}
-        <div className={`absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-2xl transition-transform duration-500 ${
-          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}>
-          <div className="flex flex-col h-full">
-            {/* Mobile Menu Header */}
-            <div className="flex items-center justify-between p-6 border-b border-cream">
-              <Image
-                src="/Logo-Royal-Spa.png"
-                alt="Royal Wellness Spa"
-                width={140}
-                height={47}
-                className="h-10 w-auto"
-              />
-              <button
-                aria-label="Close navigation"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded-full hover:bg-cream text-charcoal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Navigation Links */}
-            <nav className="flex-1 overflow-y-auto py-6">
-              {navLinks.map((link, idx) => {
-                const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`flex items-center justify-between px-6 py-4 font-body transition-colors group ${
-                      isActive 
-                        ? 'bg-gold/10 text-gold border-l-4 border-gold' 
-                        : 'text-charcoal hover:bg-cream hover:text-gold'
-                    }`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    style={{ animationDelay: `${idx * 50}ms` }}
-                  >
-                    <span className="text-lg">{link.label}</span>
-                    <ChevronRight className={`w-5 h-5 transition-all ${
-                      isActive ? 'text-gold' : 'text-charcoal/30 group-hover:text-gold group-hover:translate-x-1'
-                    }`} />
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Mobile Menu Footer */}
-            <div className="p-6 border-t border-cream bg-cream/30">
-              <div className="flex justify-center mb-4">
-                <LanguageSwitcher isScrolled={true} />
-              </div>
-              <Link
-                href="/book"
-                className="block w-full bg-gold hover:bg-gold-dark text-white font-body text-center py-4 rounded-full transition-colors mb-4"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {tCommon('bookYourEscape')}
-              </Link>
-              
-              <div className="flex items-center justify-center gap-4 text-sm">
-                <a 
-                  href="tel:090-596-9666" 
-                  className="flex items-center gap-2 text-charcoal/60 hover:text-gold transition-colors font-body"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>{tCommon('callUs')}</span>
-                </a>
-                <span className="text-charcoal/30">|</span>
-                <span className="flex items-center gap-2 text-charcoal/60 font-body">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                  </span>
-                  <span>{tCommon('openNow')}</span>
-                </span>
-              </div>
-            </div>
+        <div className="spa-wrap">
+          <div className="flex items-center justify-between mb-5">
+            <Image
+              src="/Logo-Royal-Spa.png"
+              className="brightness-0 invert"
+              width={110}
+              height={46}
+              alt="Royal Wellness Spa"
+            />
+            <button
+              className="p-3"
+              onClick={hide}
+              aria-label={thai ? "ปิดเมนู" : "Close navigation"}
+            >
+              <X />
+            </button>
           </div>
+          <nav>
+            {navLinks.map((item, i) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                locale={item.href === "/blog" && thai ? "en" : undefined}
+                aria-current={
+                  pathname === item.href ||
+                  (item.href !== "/" && pathname.startsWith(item.href))
+                    ? "page"
+                    : undefined
+                }
+                onClick={hide}
+              >
+                <small>{String(i + 1).padStart(2, "0")}</small>
+                {item.label}
+                <ArrowRight strokeWidth={1.4} />
+              </Link>
+            ))}
+          </nav>
+          <Link className="footer-book w-full my-5" href="/book" onClick={hide}>
+            {tCommon("bookNow")}
+          </Link>
+          <div className="grid grid-cols-2 gap-3 mb-6">
+            <a
+              className="border rounded-full p-3 text-center"
+              href="tel:+66905969666"
+            >
+              {thai ? "โทร" : "Call"}
+            </a>
+            <a
+              className="border rounded-full p-3 text-center"
+              href="https://lin.ee/En1ToHH"
+            >
+              LINE
+            </a>
+          </div>
+          <LanguageSwitcher isScrolled />
+          <p className="mt-5 pt-4 border-t border-white/20">
+            {thai
+              ? "ชั้น 3 โรงแรมรอยัล ภูเก็ต ซิตี้"
+              : "3rd floor, Royal Phuket City Hotel"}
+            <br />
+            10.00 – 23.00
+          </p>
         </div>
-      </div>
+      </dialog>
     </>
   );
 }

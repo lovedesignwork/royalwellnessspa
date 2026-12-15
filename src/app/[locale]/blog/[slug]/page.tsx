@@ -1,3 +1,5 @@
+import { ArrowUpRight, Plus } from "lucide-react";
+import { socialImage } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedPost((await params).slug);
   if (!post) return { title: "Article not found", robots: { index: false } };
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const a = post.assets[0];
+
   return {
     title: post.seo_title,
     description: post.seo_description,
@@ -24,22 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.seo_title,
       description: post.seo_description,
       url,
-      images: a
-        ? [
-            {
-              url: new URL(a.src, SITE_URL).href,
-              width: a.width,
-              height: a.height,
-              alt: a.alt,
-            },
-          ]
-        : [],
+      images: [socialImage],
+      siteName: "Royal Wellness Spa Phuket",
     },
     twitter: {
       card: "summary_large_image",
       title: post.seo_title,
       description: post.seo_description,
-      images: a ? [new URL(a.src, SITE_URL).href] : [],
+      images: [socialImage],
     },
   };
 }
@@ -64,11 +58,13 @@ export default async function ArticlePage({ params }: Props) {
       inLanguage: "en",
       author: {
         "@type": "Organization",
+        "@id": SITE_URL + "/#spa",
         name: "Royal Wellness Spa",
         url: SITE_URL,
       },
       publisher: {
         "@type": "Organization",
+        "@id": SITE_URL + "/#spa",
         name: "Royal Wellness Spa",
         url: SITE_URL,
         logo: { "@type": "ImageObject", url: `${SITE_URL}/Logo-Royal-Spa.png` },
@@ -113,7 +109,10 @@ export default async function ArticlePage({ params }: Props) {
           <div className="article-reading">
             <details className="blog-toc">
               <summary>
-                In this article <span aria-hidden="true">＋</span>
+                In this article{" "}
+                <span aria-hidden="true">
+                  <Plus size={16} />
+                </span>
               </summary>
               <ol>
                 {headings.map((h) => (
@@ -132,7 +131,8 @@ export default async function ArticlePage({ params }: Props) {
               </p>
               <div>
                 <Link href="/book" className="blog-button">
-                  Book your spa visit ↗
+                  Book your spa visit{" "}
+                  <ArrowUpRight size={15} className="inline" aria-hidden />
                 </Link>
                 <Link href="/treatments" className="blog-read">
                   View treatments

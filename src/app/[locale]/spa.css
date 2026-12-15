@@ -144,3 +144,61 @@
 @media(prefers-reduced-motion:reduce){
   .spa-site *, .spa-site *::before,.spa-site *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.spa-site {--gutter:clamp(18px,4vw,58px);overflow-wrap:anywhere}
+.spa-site :is(.spa-wrap,.max-w-7xl.mx-auto,.spa-hero-inner,.spa-amenities-inner,.blog-container,.article-header,.article-reading,main>section>.max-w-4xl.mx-auto,main>section>.max-w-5xl.mx-auto,main>section>.max-w-6xl.mx-auto){width:100%;max-width:var(--spa-width);margin-inline:auto;padding-inline:var(--gutter)}
+.spa-site :is(.grid,.flex,.spa-details,.recovery-option,.spa-amenities-inner)>*{min-width:0}
+.spa-site :is(.spa-actions,.recovery-option .flex,.spa-booking .flex.items-center,.spa-menu .flex.items-center){flex-wrap:wrap}
+.spa-site .spa-hero-foot{inset-inline:var(--gutter)}
+.spa-site .article-body{max-width:75ch}
+.spa-site .blog-table :is(td,th){min-width:0;overflow-wrap:anywhere;padding:clamp(5px,1.4vw,15px)}
+.spa-site .blog-table table{table-layout:fixed}
+.spa-site .spa-menu .group h3{overflow-wrap:anywhere}
+.spa-site .spa-treatment .bg-charcoal .text-gold{color:var(--amber)}
+.spa-site .spa-treatment .p-8{padding:clamp(16px,3vw,32px)}
+.spa-site .spa-menu-button{width:44px;height:44px}
+.spa-site .spa-scenes button{min-height:44px;min-width:44px}
+.spa-site .spa-cookie-banner{background:#fffdf9;max-height:45dvh;overflow-y:auto;color:var(--ink);border:1px solid #ded4c4;border-radius:18px;box-shadow:0 10px 40px #30220d30}
+.spa-cookie-banner .spa-cookie-actions button{border-radius:28px}
+.spa-cookie-banner .spa-cookie-actions button:last-child{background:#493c2d;color:#fff}
+.visit-guide{padding-block:clamp(48px,7vw,92px);background:#fffdf8}
+.visit-guide h2,.footer-close h2{font-size:clamp(28px,3.6vw,50px);line-height:1.15}
+.visit-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,84px);margin-top:36px}
+.visit-row,.visit-guide details{border-top:1px solid #d9cdb8;padding-block:20px}
+.visit-row h3 a,.visit-guide summary,.visit-more,.footer-book{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.visit-row h3{font-size:clamp(19px,2vw,25px)}
+.visit-row small{display:block;color:#695b45;margin-top:8px}
+.visit-prices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.visit-prices a,.footer-book{padding:11px 18px;min-height:44px;border-radius:40px;font-size:14px;background:#f0e8d9;color:#463621}
+.visit-prices a:hover,.footer-book:hover{background:#ffe1ab}
+.visit-more{width:fit-content;max-width:100%;color:#73501d;min-height:44px;margin-top:10px;font-weight:500}
+.visit-guide summary{cursor:pointer;list-style:none;font-size:18px;min-height:44px}
+.visit-guide svg{flex-shrink:0}
+.visit-guide details[open] svg{transform:rotate(45deg);margin-right:4px}
+.visit-guide p,.visit-guide address{margin-top:12px;line-height:1.75;color:#5b5348;font-style:normal}
+.visit-guide address{padding-top:24px;border-top:1px solid #d9cdb8}
+#faq{scroll-margin-top:104px}
+.spa-site .visit-footer,#spa-nav{background:#262623;color:#fcfaf4}
+.footer-close,.footer-base{display:flex;align-items:center;flex-wrap:wrap;gap:24px;padding-block:42px;justify-content:space-between}
+.footer-close h2{flex:1 1 460px}
+.spa-site .footer-book,#spa-nav .footer-book{background:var(--amber);color:#352b20;border-radius:50px;justify-content:center;padding:15px 24px}
+.footer-links{padding-block:48px;display:grid;gap:32px;grid-template-columns:1.2fr 1fr 1fr 1.25fr 1fr;border-block:1px solid #ffffff30;color:#ede7dc;font-size:14px}
+.footer-links>div{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer-links h3{color:var(--amber);font-size:17px;margin-bottom:8px}
+.footer-links a:hover,.footer-links button:hover{color:var(--amber);text-decoration:underline}
+.footer-base{font-size:13px;padding-block:22px}
+#spa-nav{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding-block:max(18px,env(safe-area-inset-top)) max(32px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+#spa-nav nav a{display:grid;grid-template-columns:28px minmax(0,1fr) 24px;align-items:center;gap:14px;min-height:60px;border-block-start:1px solid #ffffff30;font-size:clamp(23px,5vw,38px);padding-block:12px}
+#spa-nav nav small{font-size:12px}
+#spa-nav nav a[aria-current],#spa-nav nav a:hover{color:var(--amber)}
+.appointment .rdp-root{--rdp-accent-color:#755223;--rdp-accent-background-color:#f5efe2;--rdp-day-width:100%;--rdp-day-height:38px;--rdp-day_button-height:36px;--rdp-day_button-width:100%;--rdp-day_button-border-radius:10px;margin:8px 0 20px}
+.appointment .rdp-selected button{background:#775529;color:white}
+.appointment .rdp-day_button:hover{background:#efe6d5;color:#342a22}
+.appointment :is(.rdp-months,.rdp-month,.rdp-month_grid){width:100%;max-width:none}
+.appointment .rdp-month_grid{table-layout:fixed;font-size:14px}
+.appointment .rdp-caption_label{font-size:16px}
+.appointment .rdp-month_caption{padding-right:68px}
+@media(max-width:1100px){.spa-navigation{gap:14px;font-size:14px}.footer-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}.visit-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.footer-links{grid-template-columns:minmax(0,1fr);gap:26px}.footer-links a,.footer-links button{display:flex;align-items:center;min-height:44px}.footer-links>div{gap:2px}.footer-links img{margin-bottom:12px}.spa-site .spa-booking .p-6{padding:14px}.spa-hero .spa-kicker{letter-spacing:.08em}.spa-hero-copy{padding-bottom:132px}.spa-details{gap:6px}.spa-site .spa-scenes{flex-shrink:0}.spa-hero .spa-actions a{white-space:normal;text-align:center}.spa-site .spa-nav-book{padding-inline:12px;font-size:13px;min-height:44px}.spa-home .recovery-option .flex-grow{flex:1}.spa-site .spa-menu>section.sticky{position:static}.spa-site .spa-booking>section.sticky{position:static}.spa-site .spa-cookie-banner{padding:14px}.spa-cookie-banner .spa-cookie-actions{margin-top:8px}.spa-cookie-banner .spa-cookie-actions button{font-size:13px;padding-inline:10px}}
+@media(max-width:380px){.spa-site .spa-wordmark{width:86px}.spa-site .spa-hero-foot{align-items:flex-start;flex-direction:column}.spa-site .spa-hero-copy{padding-bottom:155px}.spa-site .spa-hero h1{font-size:42px}.spa-header .lg\:hidden{gap:6px}}

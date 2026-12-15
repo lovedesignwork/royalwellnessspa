@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/blog/types";
@@ -33,7 +34,10 @@ export default function BlogCards({ posts }: { posts: BlogPost[] }) {
               className="blog-read"
               aria-label={`Read ${post.title}`}
             >
-              Read the article <span aria-hidden="true">↗</span>
+              Read the article{" "}
+              <span aria-hidden="true">
+                <ArrowUpRight size={15} className="inline" aria-hidden />
+              </span>
             </Link>
           </div>
         </article>

@@ -36,3 +36,15 @@ test('hosted create authenticates on the server and never falls back to merchant
 test('missing Terminal ID or key version fails before an upstream request',async()=>{const old=process.env.PAYSOLUTIONS_TERMINAL_ID;delete process.env.PAYSOLUTIONS_TERMINAL_ID;assert.throws(()=>hosted.hostedPaymentConfig());process.env.PAYSOLUTIONS_TERMINAL_ID=old;const version=process.env.PAYSOLUTIONS_KEY_VERSION;delete process.env.PAYSOLUTIONS_KEY_VERSION;assert.throws(()=>hosted.hostedPaymentConfig());process.env.PAYSOLUTIONS_KEY_VERSION=version;});
 test('hosted redirects reject hotel URLs and untrusted destinations',()=>{assert.throws(()=>hosted.validateHostedRedirect('https://www.royalphuketcity.com'));assert.throws(()=>hosted.validateHostedRedirect('https://payments.paysolutions.asia.evil.example/'));assert.throws(()=>hosted.validateHostedRedirect('http://payments.paysolutions.asia/'));assert.throws(()=>hosted.validateHostedRedirect('https://user:pass@payments.paysolutions.asia/'));});
 test('dynamic GET callback processes the reference from its URL without a request body',async()=>{let received;const route=load('src/app/api/payment/paysolutions/callback/route.ts',{'@/lib/payment-booking':{reconcilePayment:async r=>{received=r;return {payment_status:'paid'};}}});const {NextRequest}=require('next/server');const response=await route.GET(new NextRequest('https://www.royalwellnessspaphuket.com/api/payment/paysolutions/callback?refno='+ref));assert.equal(response.status,200);assert.equal(received,ref);});
+
+test('every advertised duration maps to exactly one server price and party size',()=>{
+ for(const t of data.treatments){
+  const variants=data.durationOptions(t);
+  assert.equal(variants.length,t.price.split(' / ').length);
+  assert.equal(variants[0].price,t.priceValue);
+  for(const x of variants){
+   const result=price.priceTreatments([{treatmentId:t.id,guestName:'Test',duration:x.duration}],false);
+   assert.equal(result.amount,x.price);assert.equal(result.guests,[8,9,21,23].includes(t.id)?2:1);
+  }
+ }
+});

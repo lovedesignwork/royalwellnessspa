@@ -1,0 +1,7 @@
+.vercel
+.env*
+*.xlsx
+docs
+tests
+.cursor
+*.tsbuildinfo
