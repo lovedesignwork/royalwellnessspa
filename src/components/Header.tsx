@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Link, usePathname } from "@/i18n/routing";
+import NextLink from "next/link";
+import { Link, usePathname, getPathname } from "@/i18n/routing";
 import Image from "next/image";
 import { Menu, X, ArrowRight, CalendarDays } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
@@ -37,6 +38,8 @@ export default function Header() {
       media.removeEventListener("change", hide);
     };
   }, [isMobileMenuOpen]);
+  const navPath = (href: string) =>
+    href === "/blog" ? href : getPathname({ href, locale: thai ? "th" : "en" });
   const navLinks = [
     { href: "/", label: t("home") },
     { href: "/treatments", label: t("treatments") },
@@ -74,15 +77,14 @@ export default function Header() {
                     pathname === link.href ||
                     (link.href !== "/" && pathname.startsWith(link.href));
                   return (
-                    <Link
+                    <NextLink
                       key={link.href}
-                      href={link.href}
-                      locale={link.href === "/blog" && thai ? "en" : undefined}
+                      href={navPath(link.href)}
                       className="spa-nav-link"
                       aria-current={isActive ? "page" : undefined}
                     >
                       {link.label}
-                    </Link>
+                    </NextLink>
                   );
                 })}
               </div>
@@ -148,10 +150,9 @@ export default function Header() {
           </div>
           <nav>
             {navLinks.map((item, i) => (
-              <Link
+              <NextLink
                 key={item.href}
-                href={item.href}
-                locale={item.href === "/blog" && thai ? "en" : undefined}
+                href={navPath(item.href)}
                 aria-current={
                   pathname === item.href ||
                   (item.href !== "/" && pathname.startsWith(item.href))
@@ -163,7 +164,7 @@ export default function Header() {
                 <small>{String(i + 1).padStart(2, "0")}</small>
                 {item.label}
                 <ArrowRight strokeWidth={1.4} />
-              </Link>
+              </NextLink>
             ))}
           </nav>
           <Link className="footer-book w-full my-5" href="/book" onClick={hide}>

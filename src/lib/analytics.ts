@@ -34,6 +34,7 @@ export function createSpaTracker(win: Window, doc: Document, id: string) {
   const browser = win as AnalyticsWindow;
   let initialized = false;
   let lastPath = "";
+  let enabled = false;
   const adsDenied = {
     ad_storage: "denied",
     ad_user_data: "denied",
@@ -41,11 +42,12 @@ export function createSpaTracker(win: Window, doc: Document, id: string) {
   };
   const disable = () => {
     browser[`ga-disable-${id}`] = true;
-    if (initialized)
+    if (enabled)
       browser.gtag?.("consent", "update", {
         ...adsDenied,
         analytics_storage: "denied",
       });
+    enabled = false;
   };
   const track = (path: string, consent: boolean, paid = false) => {
     if (
@@ -114,12 +116,13 @@ export function createSpaTracker(win: Window, doc: Document, id: string) {
       doc.head.appendChild(script);
       initialized = true;
     } else {
-      browser.gtag?.("consent", "update", {
+      if (!enabled) browser.gtag?.("consent", "update", {
         ...adsDenied,
         analytics_storage: "granted",
       });
       browser.gtag?.("set", page);
     }
+    enabled = true;
     if (paid) {
       browser.gtag?.("event", "spa_booking_confirmed", {
         ...page,

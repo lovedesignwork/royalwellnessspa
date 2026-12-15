@@ -99,7 +99,7 @@ function TreatmentCard({ treatment }: { treatment: Treatment }) {
         <div className="flex items-center gap-3 mb-3">
           <div className="flex items-center gap-1.5 text-sm text-charcoal/60 font-body">
             <Clock className="w-4 h-4 text-gold" />
-            <span>{treatment.duration}</span>
+            <span>{locale === "th" ? treatment.duration.replace("min", "นาที") : treatment.duration}</span>
           </div>
           {hasMultipleDurations && (
             <span className="bg-gold/10 text-gold text-[10px] font-body px-2 py-0.5 rounded-full">

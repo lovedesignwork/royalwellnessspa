@@ -696,7 +696,7 @@ function BookingContent() {
                               <div className="flex items-center gap-2 text-charcoal/50 mb-2">
                                 <Clock className="w-3 h-3" />
                                 <span className="font-body text-xs">
-                                  {treatment.duration}
+                                  {locale === "th" ? treatment.duration.replace("min", "นาที") : treatment.duration}
                                 </span>
                                 {hasDurationOptions(treatment) && (
                                   <span className="ml-auto bg-gold/10 text-gold text-[10px] font-body px-2 py-0.5 rounded-full">

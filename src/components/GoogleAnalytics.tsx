@@ -58,6 +58,8 @@ export default function GoogleAnalytics() {
     window.addEventListener(OPEN, open);
     return () => window.removeEventListener(OPEN, open);
   }, []);
+  // Navigation updates the page context without revoking and re-granting consent.
+  useEffect(() => () => tracker.current?.disable(), []);
   useEffect(() => {
     tracker.current ??= createSpaTracker(window, document, ID);
     try {
@@ -65,7 +67,6 @@ export default function GoogleAnalytics() {
     } catch {
       /* Analytics must never interrupt booking. */
     }
-    return () => tracker.current?.disable();
   }, [pathname, consent]);
   useEffect(() => {
     if (consent !== "granted" || !isPublicSpaPath(pathname)) return;

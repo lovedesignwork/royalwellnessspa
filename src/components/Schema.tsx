@@ -73,8 +73,9 @@ export default async function Schema({
     priceRange: "THB " + Math.min(...prices) + "–" + Math.max(...prices),
     currenciesAccepted: "THB",
     containedInPlace: {
-      "@type": "Hotel",
+      "@type": "Place",
       name: "Royal Phuket City Hotel",
+      address: "154 Phang Nga Road, Talat Yai, Mueang Phuket, Phuket 83000, Thailand",
       url: "https://royalphuketcity.com/",
     },
     sameAs: [

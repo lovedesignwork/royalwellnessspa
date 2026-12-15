@@ -267,7 +267,7 @@ export default async function TreatmentDetailPage({
                         </span>
                       </div>
                       <p className="font-body text-white/50 text-xs">
-                        {treatment.duration}
+                        {locale === "th" ? treatment.duration.replace("min", "นาที") : treatment.duration}
                       </p>
                     </div>
 
@@ -313,7 +313,7 @@ export default async function TreatmentDetailPage({
                           {t("treatmentDetail.duration")}
                         </span>
                         <span className="text-charcoal font-medium">
-                          {treatment.duration}
+                          {locale === "th" ? treatment.duration.replace("min", "นาที") : treatment.duration}
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-2 justify-between">
@@ -381,7 +381,7 @@ export default async function TreatmentDetailPage({
                           <div className="flex items-center gap-2 text-charcoal/60">
                             <Clock className="w-4 h-4" />
                             <span className="font-body text-sm">
-                              {related.duration}
+                              {locale === "th" ? related.duration.replace("min", "นาที") : related.duration}
                             </span>
                           </div>
                           <span className="font-display text-xl text-gold">
