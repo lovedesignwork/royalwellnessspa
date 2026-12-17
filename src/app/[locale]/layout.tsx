@@ -1,3 +1,4 @@
+import WebsiteChat from "@/components/WebsiteChat";
 import type { Metadata } from "next";
 import { Crimson_Text, Work_Sans, IBM_Plex_Sans_Thai } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
@@ -64,7 +65,8 @@ export default async function LocaleLayout({
       >
         <NextIntlClientProvider messages={messages}>
           {children}
-          <GoogleAnalytics />
+          <WebsiteChat thai={locale === "th"} />
+        <GoogleAnalytics />
         </NextIntlClientProvider>
       </body>
     </html>
