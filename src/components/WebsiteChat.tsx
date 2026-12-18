@@ -40,8 +40,8 @@ export default function WebsiteChat({ thai }: { thai: boolean }) {
       showUnreadMessagesDialog: false,
       welcomeTitle: "Royal Wellness Spa",
       welcomeDescription: thai
-        ? "สอบถามลิซ่าเรื่องทรีตเมนต์ ราคา หรือการจองสปาได้เลยค่ะ"
-        : "Ask Lisa about treatments, prices or planning your visit.",
+        ? "สอบถาม Siriya (New) เรื่องทรีตเมนต์ ราคา หรือการจองสปาได้เลยค่ะ"
+        : "Ask Siriya (New) about treatments, prices or planning your visit.",
       darkMode: "light",
       hideMessageBubble: false,
       enableEndConversation: true,
